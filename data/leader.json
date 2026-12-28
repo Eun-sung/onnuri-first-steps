@@ -1,0 +1,25 @@
+{
+  "coreCourses": {
+    "items": [
+      "큐티스쿨",
+      "일대일 양육자반",
+      "OBC",
+      "순장학교",
+      "와이미션"
+    ],
+    "source": "https://www.onnuri.org/community/education-introduce",
+    "status": "confirmed"
+  },
+  "youngAdultTraining": {
+    "name": "CDC(대청 순장 사관학교)",
+    "note": "홈페이지 과목 안내가 2013년 기준이므로 현재 운영 여부를 확인해야 합니다.",
+    "source": "https://www.onnuri.org/community/college-and-young-adult/college-and-young-adult",
+    "status": "outdated"
+  },
+  "meetingChecklist": {
+    "items": [],
+    "note": "교회가 제공한 순장 자료로 채웁니다. 임의로 작성하지 않습니다.",
+    "status": "unverified"
+  },
+  "checkedAt": "2026-12-28"
+}

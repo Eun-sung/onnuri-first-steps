@@ -1,0 +1,730 @@
+[
+  {
+    "id": "hub",
+    "name": "Hub",
+    "nameKo": "허브",
+    "group": "대학부",
+    "services": [
+      {
+        "day": "일요일",
+        "time": "14:00"
+      }
+    ],
+    "area": "양재",
+    "place": "온누리교회 기쁨홀",
+    "address": "서울 서초구 바우뫼로31길 70",
+    "mapQuery": "서울 서초구 바우뫼로31길 70",
+    "about": "신앙과 실력을 갖춘 리더와 선교사를 세우는 공동체",
+    "whoCanJoin": "20대라면 소속과 관계없이 참여 가능",
+    "links": [
+      {
+        "label": "유튜브",
+        "url": "https://www.youtube.com/channel/UCDLQwbfNDWVq4Eh1phxy6zg"
+      },
+      {
+        "label": "홈페이지",
+        "url": "https://www.onnuri.org/community/college-and-young-adult/community-composition/young-adult-hub/"
+      }
+    ],
+    "status": "confirmed",
+    "statusNote": "",
+    "checkedAt": "2026-12-28"
+  },
+  {
+    "id": "haneul",
+    "name": "Haneul",
+    "nameKo": "하늘",
+    "group": "대학부",
+    "services": [
+      {
+        "day": "일요일",
+        "time": "16:00"
+      }
+    ],
+    "area": "서빙고",
+    "place": "온누리청소년센터 B1 체육관",
+    "address": "서울 용산구 이촌로 358",
+    "mapQuery": "서울 용산구 이촌로 358",
+    "about": "캠퍼스에 거룩과 정직을 전하는 공동체",
+    "whoCanJoin": "20대라면 소속과 관계없이 참여 가능",
+    "links": [
+      {
+        "label": "유튜브",
+        "url": "https://www.youtube.com/@haneul_onnuri"
+      },
+      {
+        "label": "홈페이지",
+        "url": "https://www.onnuri.org/community/college-and-young-adult/community-composition/young-adult-hanul/"
+      }
+    ],
+    "status": "conflict",
+    "statusNote": "홈페이지에는 일요일 16:30으로 나옵니다. 여기서는 앱의 16:00를 적었습니다.",
+    "checkedAt": "2026-12-28"
+  },
+  {
+    "id": "pole2",
+    "name": "Pole2",
+    "nameKo": "폴투",
+    "group": "대학부",
+    "services": [
+      {
+        "day": "일요일",
+        "time": "11:00"
+      }
+    ],
+    "area": "혜화",
+    "place": "한성대 에듀센터 2층 안디옥홀",
+    "address": "서울 종로구 창경궁로 254 · 혜화역 4번 출구",
+    "mapQuery": "서울 종로구 창경궁로 254",
+    "about": "삶과 캠퍼스의 변화를 위해 기도하는 공동체",
+    "whoCanJoin": "",
+    "links": [
+      {
+        "label": "유튜브",
+        "url": "https://www.youtube.com/channel/UC4kPL1GUB2QPBiOQTM9osZQ"
+      },
+      {
+        "label": "홈페이지",
+        "url": "https://www.onnuri.org/community/college-and-young-adult/community-composition/young-adult-pole2/"
+      }
+    ],
+    "status": "confirmed",
+    "statusNote": "",
+    "checkedAt": "2026-12-28"
+  },
+  {
+    "id": "cross",
+    "name": "Cross",
+    "nameKo": "SNS 크로스",
+    "group": "청년부",
+    "services": [
+      {
+        "day": "일요일",
+        "time": "13:30"
+      }
+    ],
+    "area": "서빙고",
+    "place": "온누리청소년센터 B1 체육관",
+    "address": "서울 용산구 이촌로 358",
+    "mapQuery": "서울 용산구 이촌로 358",
+    "about": "Salt&Shine과 같은 비전을 나누는 SNS공동체의 1부 예배",
+    "whoCanJoin": "",
+    "links": [
+      {
+        "label": "인스타그램",
+        "url": "https://www.instagram.com/onnuri_sns"
+      },
+      {
+        "label": "홈페이지",
+        "url": "https://www.onnuri.org/community/college-and-young-adult/community-composition/young-adult-new-community/"
+      }
+    ],
+    "status": "confirmed",
+    "statusNote": "",
+    "checkedAt": "2026-12-28"
+  },
+  {
+    "id": "joseph",
+    "name": "Joseph",
+    "nameKo": "요셉",
+    "group": "청년부",
+    "services": [
+      {
+        "day": "토요일",
+        "time": "17:00"
+      }
+    ],
+    "area": "서빙고",
+    "place": "온누리교회 본당",
+    "address": "서울 용산구 이촌로 347-11",
+    "mapQuery": "서울 용산구 이촌로 347-11",
+    "about": "분야별 협의체로 모이는, 유일한 토요 예배 공동체",
+    "whoCanJoin": "",
+    "links": [
+      {
+        "label": "인스타그램",
+        "url": "https://www.instagram.com/onnuri_joseph"
+      },
+      {
+        "label": "홈페이지",
+        "url": "https://www.onnuri.org/community/college-and-young-adult/community-composition"
+      }
+    ],
+    "status": "conflict",
+    "statusNote": "홈페이지에는 토요일 16:00로 나옵니다. 여기서는 앱의 17:00를 적었습니다.",
+    "checkedAt": "2026-12-28"
+  },
+  {
+    "id": "w",
+    "name": "W",
+    "nameKo": "더블유",
+    "group": "청년부",
+    "services": [
+      {
+        "day": "일요일",
+        "time": "10:30"
+      },
+      {
+        "day": "일요일",
+        "time": "14:00"
+      }
+    ],
+    "area": "여의도",
+    "place": "정곡빌딩 4층",
+    "address": "여의도역 5번 출구 도보 10분",
+    "mapQuery": "여의도 정곡빌딩",
+    "about": "예배와 말씀으로 그리스도의 증인을 세우는 공동체",
+    "whoCanJoin": "",
+    "links": [
+      {
+        "label": "유튜브",
+        "url": "https://www.youtube.com/@onnuriwcommunity"
+      },
+      {
+        "label": "인스타그램",
+        "url": "https://www.instagram.com/onnuri_w_community/"
+      },
+      {
+        "label": "홈페이지",
+        "url": "https://www.onnuri.org/community/college-and-young-adult/community-composition/young-adult-w"
+      }
+    ],
+    "status": "confirmed",
+    "statusNote": "",
+    "checkedAt": "2026-12-28"
+  },
+  {
+    "id": "gil",
+    "name": "Gil",
+    "nameKo": "길",
+    "group": "청년부",
+    "services": [
+      {
+        "day": "일요일",
+        "time": "14:00"
+      }
+    ],
+    "area": "혜화",
+    "place": "한성대 에듀센터 2층 안디옥홀",
+    "address": "서울 종로구 창경궁로 254 · 혜화역 4번 출구",
+    "mapQuery": "서울 종로구 창경궁로 254",
+    "about": "대학로에서 캠퍼스와 지역을 품는 예배·선교 공동체",
+    "whoCanJoin": "",
+    "links": [
+      {
+        "label": "인스타그램",
+        "url": "https://www.instagram.com/onnuri_gil"
+      },
+      {
+        "label": "홈페이지",
+        "url": "https://www.onnuri.org/community/college-and-young-adult/community-composition/young-adult-gil"
+      }
+    ],
+    "status": "confirmed",
+    "statusNote": "",
+    "checkedAt": "2026-12-28"
+  },
+  {
+    "id": "sns",
+    "name": "Salt&Shine",
+    "nameKo": "SNS",
+    "group": "청년부",
+    "services": [
+      {
+        "day": "일요일",
+        "time": "16:00"
+      }
+    ],
+    "area": "서빙고",
+    "place": "온누리교회 본당",
+    "address": "서울 용산구 이촌로 347-11",
+    "mapQuery": "서울 용산구 이촌로 347-11",
+    "about": "시대의 소금과 빛으로 살기를 소망하는 공동체",
+    "whoCanJoin": "",
+    "links": [
+      {
+        "label": "인스타그램",
+        "url": "https://www.instagram.com/onnuri_sns"
+      },
+      {
+        "label": "홈페이지",
+        "url": "https://www.onnuri.org/community/college-and-young-adult/community-composition/young-adult-new-community/"
+      }
+    ],
+    "status": "confirmed",
+    "statusNote": "",
+    "checkedAt": "2026-12-28"
+  },
+  {
+    "id": "joshua",
+    "name": "Joshua",
+    "nameKo": "여호수아",
+    "group": "청년부",
+    "services": [
+      {
+        "day": "일요일",
+        "time": "16:00"
+      }
+    ],
+    "area": "양재",
+    "place": "온누리교회 사랑홀",
+    "address": "서울 서초구 바우뫼로31길 70",
+    "mapQuery": "서울 서초구 바우뫼로31길 70",
+    "about": "함께 아파하고 함께 기뻐하는 삼겹줄 공동체",
+    "whoCanJoin": "소속과 관계없이 참여 가능",
+    "links": [
+      {
+        "label": "홈페이지",
+        "url": "https://www.onnuri.org/community/college-and-young-adult/community-composition/young-adult-joshua/"
+      }
+    ],
+    "status": "confirmed",
+    "statusNote": "",
+    "checkedAt": "2026-12-28"
+  },
+  {
+    "id": "j4u",
+    "name": "J4U",
+    "nameKo": "제이포유",
+    "group": "청년부",
+    "services": [
+      {
+        "day": "일요일",
+        "time": "11:30"
+      }
+    ],
+    "area": "양재",
+    "place": "온누리교회 기쁨홀",
+    "address": "서울 서초구 바우뫼로31길 70",
+    "mapQuery": "서울 서초구 바우뫼로31길 70",
+    "about": "Just for You. 나보다 당신을 먼저 생각하는 공동체",
+    "whoCanJoin": "",
+    "links": [
+      {
+        "label": "인스타그램",
+        "url": "https://www.instagram.com/onnuri_j4u"
+      },
+      {
+        "label": "홈페이지",
+        "url": "https://www.onnuri.org/community/college-and-young-adult/community-composition/young-adult-j4u/"
+      }
+    ],
+    "status": "confirmed",
+    "statusNote": "",
+    "checkedAt": "2026-12-28"
+  },
+  {
+    "id": "caleb",
+    "name": "Caleb",
+    "nameKo": "갈렙",
+    "group": "청년부",
+    "services": [
+      {
+        "day": "일요일",
+        "time": "13:50"
+      }
+    ],
+    "area": "숙명여고",
+    "place": "강당",
+    "address": "",
+    "mapQuery": "숙명여자고등학교",
+    "about": "갈렙처럼 온전히 따르며 헌신하는 선교 공동체",
+    "whoCanJoin": "소속과 관계없이 참여 가능",
+    "links": [
+      {
+        "label": "유튜브",
+        "url": "https://www.youtube.com/channel/UC1Sw_lizCf8xOcegmWqiPHw"
+      },
+      {
+        "label": "인스타그램",
+        "url": "https://www.instagram.com/onnuri_caleb/"
+      },
+      {
+        "label": "홈페이지",
+        "url": "https://www.onnuri.org/community/college-and-young-adult/community-composition/young-adult-caleb/"
+      }
+    ],
+    "status": "confirmed",
+    "statusNote": "",
+    "checkedAt": "2026-12-28"
+  },
+  {
+    "id": "chplus",
+    "name": "CH Plus",
+    "nameKo": "씨에이치 플러스",
+    "group": "청년부",
+    "services": [
+      {
+        "day": "일요일",
+        "time": "17:30"
+      }
+    ],
+    "area": "혜화",
+    "place": "한성대 에듀센터 2층 안디옥홀",
+    "address": "서울 종로구 창경궁로 254 · 혜화역 4번 출구",
+    "mapQuery": "서울 종로구 창경궁로 254",
+    "about": "Changing Heart, Changing History를 주제로 모이는 공동체",
+    "whoCanJoin": "",
+    "links": [
+      {
+        "label": "유튜브",
+        "url": "https://www.youtube.com/@chplus5361"
+      },
+      {
+        "label": "인스타그램",
+        "url": "https://www.instagram.com/onnuri_chplus/"
+      },
+      {
+        "label": "홈페이지",
+        "url": "https://www.onnuri.org/community/college-and-young-adult/community-composition/ch-plus/"
+      }
+    ],
+    "status": "confirmed",
+    "statusNote": "",
+    "checkedAt": "2026-12-28"
+  },
+  {
+    "id": "seed",
+    "name": "수원 Seed",
+    "nameKo": "",
+    "group": "캠퍼스",
+    "services": [
+      {
+        "day": "일요일",
+        "time": "14:00"
+      }
+    ],
+    "area": "수원",
+    "place": "ICT밸리 C동 1층 예배실",
+    "address": "경기 용인시 기흥구 기흥로 60-1",
+    "mapQuery": "경기 용인시 기흥구 기흥로 60-1",
+    "about": "대학청년부 연합예배 후 15:30 순모임",
+    "whoCanJoin": "대학생을 포함해 20세 이상 누구나",
+    "links": [
+      {
+        "label": "홈페이지",
+        "url": "https://sw.onnuri.or.kr/pages/worship"
+      }
+    ],
+    "status": "confirmed",
+    "statusNote": "",
+    "checkedAt": "2026-12-28"
+  },
+  {
+    "id": "his",
+    "name": "수원 HIS",
+    "nameKo": "",
+    "group": "캠퍼스",
+    "services": [
+      {
+        "day": "일요일",
+        "time": "14:00"
+      }
+    ],
+    "area": "수원",
+    "place": "ICT밸리 C동 1층 예배실",
+    "address": "경기 용인시 기흥구 기흥로 60-1",
+    "mapQuery": "경기 용인시 기흥구 기흥로 60-1",
+    "about": "대학청년부 연합예배 후 15:30 순모임",
+    "whoCanJoin": "청년 누구나",
+    "links": [
+      {
+        "label": "홈페이지",
+        "url": "https://sw.onnuri.or.kr/pages/worship"
+      }
+    ],
+    "status": "confirmed",
+    "statusNote": "",
+    "checkedAt": "2026-12-28"
+  },
+  {
+    "id": "belief",
+    "name": "대전 Belief",
+    "nameKo": "",
+    "group": "캠퍼스",
+    "services": [
+      {
+        "day": "일요일",
+        "time": "14:30"
+      }
+    ],
+    "area": "대전",
+    "place": "대전온누리교회 2층 누리홀",
+    "address": "대전 서구 둔산로 64 온누리빌딩",
+    "mapQuery": "대전 서구 둔산로 64",
+    "about": "대학부 예배",
+    "whoCanJoin": "",
+    "links": [
+      {
+        "label": "홈페이지",
+        "url": "https://dj.onnuri.or.kr/pages/worship"
+      }
+    ],
+    "status": "confirmed",
+    "statusNote": "",
+    "checkedAt": "2026-12-28"
+  },
+  {
+    "id": "dreamers",
+    "name": "대전 Dreamers",
+    "nameKo": "",
+    "group": "캠퍼스",
+    "services": [
+      {
+        "day": "일요일",
+        "time": "14:30"
+      }
+    ],
+    "area": "대전",
+    "place": "대전온누리교회 6층 본당",
+    "address": "대전 서구 둔산로 64 온누리빌딩",
+    "mapQuery": "대전 서구 둔산로 64",
+    "about": "젊은이예배",
+    "whoCanJoin": "",
+    "links": [
+      {
+        "label": "홈페이지",
+        "url": "https://dj.onnuri.or.kr/pages/worship"
+      }
+    ],
+    "status": "conflict",
+    "statusNote": "홈페이지에는 공동체 이름 없이 젊은이예배로만 나옵니다. Belief가 대학부여서 남은 예배를 Dreamers로 보았습니다.",
+    "checkedAt": "2026-12-28"
+  },
+  {
+    "id": "david",
+    "name": "남양주 다윗",
+    "nameKo": "",
+    "group": "캠퍼스",
+    "services": [
+      {
+        "day": "일요일",
+        "time": "16:00"
+      }
+    ],
+    "area": "남양주",
+    "place": "남양주온누리교회 B2 본당",
+    "address": "경기 남양주시 다산중앙로82번안길 120-14",
+    "mapQuery": "경기 남양주시 다산중앙로82번안길 120-14",
+    "about": "대학청년예배",
+    "whoCanJoin": "",
+    "links": [
+      {
+        "label": "홈페이지",
+        "url": "https://nyj.onnuri.or.kr/pages/serviceinform"
+      }
+    ],
+    "status": "confirmed",
+    "statusNote": "",
+    "checkedAt": "2026-12-28"
+  },
+  {
+    "id": "follow",
+    "name": "양지 Follow",
+    "nameKo": "",
+    "group": "캠퍼스",
+    "services": [
+      {
+        "day": "일요일",
+        "time": "14:00"
+      }
+    ],
+    "area": "양지",
+    "place": "용인온누리교회 지하 1층 박모세홀",
+    "address": "경기 용인시 처인구 양지면 추계리 239",
+    "mapQuery": "경기 용인시 처인구 양지면 추계리 239",
+    "about": "대학생·청년 예배, 16:00 순모임",
+    "whoCanJoin": "",
+    "links": [
+      {
+        "label": "홈페이지",
+        "url": "https://yi.onnuri.or.kr/pages/worship-information"
+      }
+    ],
+    "status": "confirmed",
+    "statusNote": "",
+    "checkedAt": "2026-12-28"
+  },
+  {
+    "id": "makers",
+    "name": "평택 Makers",
+    "nameKo": "",
+    "group": "캠퍼스",
+    "services": [
+      {
+        "day": "일요일",
+        "time": "14:30"
+      }
+    ],
+    "area": "평택",
+    "place": "평택온누리교회 2층 본당",
+    "address": "경기 평택시 신흥1로2길 61",
+    "mapQuery": "경기 평택시 신흥1로2길 61",
+    "about": "대학청년 예배",
+    "whoCanJoin": "",
+    "links": [
+      {
+        "label": "인스타그램",
+        "url": "https://www.instagram.com/ptonnuri_makers/"
+      },
+      {
+        "label": "홈페이지",
+        "url": "https://kpt.onnuri.or.kr/pages/worship-list"
+      }
+    ],
+    "status": "confirmed",
+    "statusNote": "",
+    "checkedAt": "2026-12-28"
+  },
+  {
+    "id": "web",
+    "name": "인천 Web",
+    "nameKo": "",
+    "group": "캠퍼스",
+    "services": [
+      {
+        "day": "일요일",
+        "time": "16:00"
+      }
+    ],
+    "area": "인천",
+    "place": "인천온누리교회 본당",
+    "address": "인천 연수구 송도교육로 75",
+    "mapQuery": "인천 연수구 송도교육로 75",
+    "about": "대학청년 예배",
+    "whoCanJoin": "",
+    "links": [
+      {
+        "label": "유튜브",
+        "url": "https://www.youtube.com/channel/UCUU97IX8msrro8KfNOYd7_A"
+      },
+      {
+        "label": "홈페이지",
+        "url": "https://icn.onnuri.or.kr/pages/worship-information"
+      }
+    ],
+    "status": "confirmed",
+    "statusNote": "",
+    "checkedAt": "2026-12-28"
+  },
+  {
+    "id": "onu",
+    "name": "강동 On U",
+    "nameKo": "온유",
+    "group": "캠퍼스",
+    "services": [
+      {
+        "day": "일요일",
+        "time": "14:00"
+      }
+    ],
+    "area": "강동",
+    "place": "강동온누리교회 10층 사랑홀",
+    "address": "서울 강동구 천호대로157길 14 나비빌딩",
+    "mapQuery": "서울 강동구 천호대로157길 14",
+    "about": "온유 대학부 예배",
+    "whoCanJoin": "",
+    "links": [
+      {
+        "label": "유튜브",
+        "url": "https://www.youtube.com/channel/UCB0WHzpmZwP60KbTA6aL-1g"
+      },
+      {
+        "label": "홈페이지",
+        "url": "https://gd.onnuri.or.kr/pages/worship-information"
+      }
+    ],
+    "status": "confirmed",
+    "statusNote": "",
+    "checkedAt": "2026-12-28"
+  },
+  {
+    "id": "promise",
+    "name": "강동 Promise",
+    "nameKo": "",
+    "group": "캠퍼스",
+    "services": [
+      {
+        "day": "일요일",
+        "time": "14:00"
+      }
+    ],
+    "area": "강동",
+    "place": "강동온누리교회 12층 본당",
+    "address": "서울 강동구 천호대로157길 14 나비빌딩",
+    "mapQuery": "서울 강동구 천호대로157길 14",
+    "about": "프라미스 청년부 예배",
+    "whoCanJoin": "",
+    "links": [
+      {
+        "label": "홈페이지",
+        "url": "https://gd.onnuri.or.kr/pages/worship-information"
+      }
+    ],
+    "status": "confirmed",
+    "statusNote": "",
+    "checkedAt": "2026-12-28"
+  },
+  {
+    "id": "way",
+    "name": "영종 Way",
+    "nameKo": "",
+    "group": "캠퍼스",
+    "services": [
+      {
+        "day": "일요일",
+        "time": "14:30"
+      }
+    ],
+    "area": "영종",
+    "place": "영종온누리교회 3층 백향목홀",
+    "address": "인천 영종구 운남로 49",
+    "mapQuery": "인천 영종구 운남로 49",
+    "about": "대학청년 예배",
+    "whoCanJoin": "",
+    "links": [
+      {
+        "label": "유튜브",
+        "url": "https://www.youtube.com/@onyj"
+      },
+      {
+        "label": "홈페이지",
+        "url": "https://iyj.onnuri.or.kr/pages/worship-information"
+      }
+    ],
+    "status": "conflict",
+    "statusNote": "유튜브에는 2층 언더우드홀로 나옵니다. 여기서는 홈페이지의 3층 백향목홀을 적었습니다.",
+    "checkedAt": "2026-12-28"
+  },
+  {
+    "id": "dream",
+    "name": "부천 Dream+",
+    "nameKo": "",
+    "group": "캠퍼스",
+    "services": [
+      {
+        "day": "일요일",
+        "time": "16:00"
+      }
+    ],
+    "area": "부천",
+    "place": "부천온누리교회 본당",
+    "address": "경기 부천시 원미구 평천로 589",
+    "mapQuery": "경기 부천시 원미구 평천로 589",
+    "about": "대학부 Dream I, 청년부 Dream II",
+    "whoCanJoin": "",
+    "links": [
+      {
+        "label": "유튜브",
+        "url": "https://www.youtube.com/channel/UCvB8Aw8Sn3jxnVLw7KqGixw"
+      },
+      {
+        "label": "홈페이지",
+        "url": "https://bc.onnuri.or.kr/pages/worship-information"
+      }
+    ],
+    "status": "confirmed",
+    "statusNote": "",
+    "checkedAt": "2026-12-28"
+  }
+]

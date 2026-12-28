@@ -1,0 +1,54 @@
+{
+  "audience": "대학청년",
+  "weeks": [
+    {
+      "week": 1,
+      "key": "Invitation",
+      "topic": "교회 소개와 나눔"
+    },
+    {
+      "week": 2,
+      "key": "God",
+      "topic": "창조주 하나님"
+    },
+    {
+      "week": 3,
+      "key": "Man",
+      "topic": "이 땅에 오신 예수님"
+    },
+    {
+      "week": 4,
+      "key": "Jesus",
+      "topic": "구원자 예수님"
+    },
+    {
+      "week": 5,
+      "key": "Spirit",
+      "topic": "보혜사 성령님"
+    },
+    {
+      "week": 6,
+      "key": "Bible",
+      "topic": "성경 알기, 큐티와 일대일"
+    },
+    {
+      "week": 7,
+      "key": "Church",
+      "topic": "교회 비전과 Acts29"
+    }
+  ],
+  "steps": [
+    "대학청년부 예배에 참여합니다.",
+    "예배 후 새가족 첫 모임에 갑니다. 이날이 1주차입니다.",
+    "7주차까지 모두 참여합니다.",
+    "등록을 마치면 공동체의 만남의 잔치에 초대됩니다."
+  ],
+  "bring": "필기도구. 교재는 교회에서 줍니다.",
+  "adultCourse": {
+    "weeks": 8,
+    "url": "https://www.onnuri.org/visitors/membership-registration/adult"
+  },
+  "source": "https://www.onnuri.org/visitors/membership-registration/college-and-young-adult/",
+  "status": "confirmed",
+  "checkedAt": "2026-12-28"
+}
