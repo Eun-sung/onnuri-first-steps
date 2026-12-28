@@ -7,13 +7,14 @@
 ## 내 컴퓨터에서 열기
 
 ```bash
-npx serve .
+node tests/serve.js
 ```
 
-브라우저에서 `http://localhost:3000`을 엽니다. 빌드 과정은 없습니다.
+나온 주소를 브라우저에서 엽니다. 빌드 과정은 없습니다.
 
 ## 고치기
 
 - 내용은 `data/*.json`에 있습니다. 근거는 `docs/sources.md`에 적습니다.
-- 만드는 규칙과 남은 일은 `CLAUDE.md`에 있습니다.
+- 만드는 규칙은 `AGENTS.md`에 있습니다. Claude, Codex, Antigravity가 함께 읽습니다.
+- 남은 일과 Orca에서 나눠 맡기는 방법은 `docs/orchestration.md`에 있습니다.
 - `.claude/skills`의 스킬 네 개는 [google-gemini/demolab](https://github.com/google-gemini/demolab)에서 가져왔습니다(Apache 2.0).

@@ -1,0 +1,12 @@
+{
+  "name": "first-steps-tests",
+  "private": true,
+  "description": "점검 도구입니다. 사이트 자체는 빌드나 패키지 없이 돌아갑니다.",
+  "scripts": {
+    "start": "node serve.js",
+    "test": "node check-data.js && node check-pages.js"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}
