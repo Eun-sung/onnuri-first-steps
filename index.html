@@ -4,7 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>온누리 첫걸음</title>
-<meta name="description" content="온누리교회 대학청년부 새가족과 새 리더를 돕는 안내 앱. 교회 공식 앱이 아닙니다.">
+<meta name="description" content="온누리교회 대학청년부 예배 시간과 장소, 7주 새가족 과정, 새 리더 안내를 한곳에서 봅니다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="온누리 첫걸음">
+<meta property="og:title" content="온누리교회에 처음 오셨나요?">
+<meta property="og:description" content="온누리교회 대학청년부 예배 시간과 장소, 7주 새가족 과정, 새 리더 안내를 한곳에서 봅니다.">
 <meta name="theme-color" content="#e3cdf2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#322241" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
@@ -14,18 +18,37 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600;800&display=swap">
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/app.css">
-<script type="module" src="js/app.js"></script>
+<script type="module" src="js/pages/home.js"></script>
 </head>
-<body>
-<main id="view"></main>
-<nav class="tabs" aria-label="주요 화면" hidden>
-<ul>
-<li><a href="#/home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/></svg>홈</a></li>
-<li><a href="#/communities"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2"/></svg>공동체</a></li>
-<li><a href="#/church"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></svg>교회 알기</a></li>
-<li><a href="#/help"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-8l-5 4v-4H4z"/></svg>도움</a></li>
-</ul>
-</nav>
-<noscript>이 앱은 자바스크립트를 켜야 볼 수 있습니다.</noscript>
+<body class="home">
+<a class="skip" href="#main">본문으로 가기</a>
+<header class="site"><div class="in">
+  <a class="brand" href="./" aria-current="page">온누리 첫걸음</a>
+  <nav aria-label="주요 화면"><ul>
+    <li><a href="communities.html">공동체</a></li>
+    <li><a href="newcomers.html">새가족</a></li>
+    <li><a href="leaders.html">리더</a></li>
+    <li><a href="church.html">교회 알기</a></li>
+    <li><a href="help.html">도움</a></li>
+  </ul></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="in">
+  <h1 id="headline">첫 주일, 어디로 갈지 찾아보세요</h1>
+  <div class="seg" id="roles" role="group" aria-label="어떻게 오셨나요?">
+    <button data-role="newcomer" aria-pressed="true">처음 왔어요</button>
+    <button data-role="leader" aria-pressed="false">리더를 맡았어요</button>
+  </div>
+  <p><a class="btn" id="next" href="communities.html">예배 시간과 장소 보기</a></p>
+</div>
+<div class="scene" aria-hidden="true"><svg class="far" viewBox="0 0 1600 640" preserveAspectRatio="xMidYMax slice"><path class="c1" d="M0 640V400c120-70 230-90 360-40 90-90 220-130 340-60 130-110 300-110 420-10 110-70 230-60 300 10 70-20 130 0 180 30v310z"/><path class="c2" d="M0 640V500c140-60 260-50 380-10 130-60 300-70 440-10 150-60 320-50 450 0 120-40 230-30 330 10v150z"/></svg><svg class="mid" viewBox="0 0 1600 640" preserveAspectRatio="xMidYMax slice"><path class="c3" d="M540 640V270a260 260 0 0 1 520 0v370z"/><path class="glow" d="M680 530V300a120 120 0 0 1 240 0v230z"/><path class="c4" d="M680 530V300c0-40 18-70 34-88l-64 46c-10 14-16 30-16 52v252zM920 530V300c0-40-18-70-34-88l64 46c10 14 16 30 16 52v252z"/><path class="c5" d="M620 530h360v28H620z"/><path class="c6" d="M560 558h480v28H560z"/><path class="c5" d="M490 586h620v28H490z"/><path class="c6" d="M410 614h780v26H410z"/><path class="beam" d="M680 530h240l110 110H570z"/><g transform="translate(842 530) scale(0.62 0.62)" class="p3"><path d="M-30 0c0-44-6-92 6-112 10-16 38-16 48 0 12 20 6 68 6 112z"/><circle cy="-150" r="22"/></g></svg><svg class="near" viewBox="0 0 1600 640" preserveAspectRatio="xMidYMax slice"><g transform="translate(640 622) scale(1.0 1.0)" class="p1"><path d="M-30 0c0-44-6-92 6-112 10-16 38-16 48 0 12 20 6 68 6 112z"/><circle cy="-150" r="22"/></g><g transform="translate(706 632) scale(0.9 0.9)" class="p2"><path d="M-30 0c0-44-6-92 6-112 10-16 38-16 48 0 12 20 6 68 6 112z"/><circle cy="-150" r="22"/></g><g transform="translate(1010 640) scale(1.12 1.12)" class="p2"><path d="M-30 0c0-44-6-92 6-112 10-16 38-16 48 0 12 20 6 68 6 112z"/><circle cy="-150" r="22"/></g><g transform="translate(300 650) scale(1.5 1.5)" class="p2"><path d="M-30 0c0-44-6-92 6-112 10-16 38-16 48 0 12 20 6 68 6 112z"/><circle cy="-150" r="22"/></g><g transform="translate(205 660) scale(1.66 1.66)" class="p3"><path d="M-30 0c0-44-6-92 6-112 10-16 38-16 48 0 12 20 6 68 6 112z"/><circle cy="-150" r="22"/></g><g transform="translate(1290 650) scale(1.46 1.46)" class="p1"><path d="M-30 0c0-44-6-92 6-112 10-16 38-16 48 0 12 20 6 68 6 112z"/><circle cy="-150" r="22"/></g><g transform="translate(1398 660) scale(1.7 1.7)" class="p2"><path d="M-30 0c0-44-6-92 6-112 10-16 38-16 48 0 12 20 6 68 6 112z"/><circle cy="-150" r="22"/></g></svg></div></section>
+<div id="content"></div>
+</main>
+<footer class="site-end band"><div class="in">
+  <p><b>온누리 첫걸음</b></p>
+  <p>교회 공식 사이트가 아닙니다. 온누리교회 대학청년부에 처음 온 분과 새 리더를 돕기 위해 개인이 정리했습니다.</p>
+  <p><a href="https://www.onnuri.org/" target="_blank" rel="noopener">온누리교회 공식 홈페이지</a> <a href="help.html#sources">출처와 확인 상태</a></p>
+</div></footer>
+<noscript><p class="band">내용을 보려면 자바스크립트를 켜 주세요.</p></noscript>
 </body>
 </html>

@@ -1,12 +1,53 @@
 {
   "name": "온누리 첫걸음",
-  "disclaimer": "교회 공식 앱이 아닙니다. 개인이 정리한 자료입니다.",
-  "officialUrl": "https://www.onnuri.org/",
-  "areaOrder": ["서빙고", "양재", "혜화", "여의도", "숙명여고", "강동", "대전", "수원", "양지", "평택", "남양주", "인천", "영종", "부천"],
+  "areaOrder": [
+    "서빙고",
+    "양재",
+    "혜화",
+    "여의도",
+    "숙명여고",
+    "강동",
+    "대전",
+    "수원",
+    "양지",
+    "평택",
+    "남양주",
+    "인천",
+    "영종",
+    "부천"
+  ],
   "communitiesNote": "예배 시간은 바뀔 수 있으니 처음 방문하기 전에 공동체 채널에서 확인하세요.",
   "communitiesSource": {
     "text": "앱 화면 캡처, 온누리교회 홈페이지, 각 캠퍼스 홈페이지와 유튜브를 보고 정리했습니다. 앱과 홈페이지가 다르면 앱을 따랐습니다.",
     "url": "https://www.onnuri.org/community/college-and-young-adult/college-and-young-adult"
   },
-  "checkedAt": "2026-12-28"
+  "checkedAt": "2026-12-28",
+  "firstWords": [
+    "순",
+    "순장",
+    "큐티(QT)",
+    "일대일"
+  ],
+  "officialLinks": [
+    {
+      "label": "온누리교회 홈페이지",
+      "url": "https://www.onnuri.org/"
+    },
+    {
+      "label": "대학청년 새가족 등록",
+      "url": "https://www.onnuri.org/visitors/membership-registration/college-and-young-adult/"
+    },
+    {
+      "label": "성인 새가족 등록",
+      "url": "https://www.onnuri.org/visitors/membership-registration/adult"
+    },
+    {
+      "label": "양육 과정 소개",
+      "url": "https://www.onnuri.org/community/education-introduce"
+    },
+    {
+      "label": "교회 용어 설명",
+      "url": "https://www.onnuri.org/visitors/church-glossary"
+    }
+  ]
 }

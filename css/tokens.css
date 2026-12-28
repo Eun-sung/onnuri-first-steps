@@ -17,7 +17,16 @@
   --radius: 18px;
   --radius-s: 12px;
   --gutter: max(5vw, 16px);
-  --tabs: 64px;
+
+  /* 본문 글자는 세 단계만 씁니다. 페이지 제목(h1)만 예외입니다. */
+  --t-heading: clamp(25px, 2.8vw, 36px);
+  --t-body: 17px;
+  --t-sm: 15px;
+
+  /* 그림 */
+  --c1: #d3b6e8; --c2: #c19fdc; --c3: #8a55b8; --c4: #6b3799; --c5: #f0e2f9; --c6: #cdaee4;
+  --p1: #5a2589; --p2: #2c1146; --p3: #8d4fc0; --glow: #ffe7a6;
+  --deep: #43196b; --on-deep: #f7effd;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -30,5 +39,8 @@
     --warn: #ffab94;
     --hover: rgb(243 238 247 / .09);
     --line: rgb(243 238 247 / .16);
+    --c1: #3f2b52; --c2: #4c3464; --c3: #6a3f92; --c4: #4a2470; --c5: #a98bc2; --c6: #7d5f98;
+    --p1: #b98adf; --p2: #e2cdf3; --p3: #8d5db8; --glow: #ffdf8c;
+    --deep: #2b143f;
   }
 }

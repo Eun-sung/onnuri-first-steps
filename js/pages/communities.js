@@ -1,5 +1,6 @@
 // 공동체 찾기. reference/onnuri-communities.html의 동작을 옮겼습니다.
-export const title = '공동체';
+import { mount, store, load, esc, visible, flag, warn, out, termLink, smooth } from '../app.js';
+import { mapUrl, tel, contactOf } from '../parts.js';
 
 const kinds = ['전체', '대학부', '청년부', '캠퍼스'];
 const sorts = ['시간순', '장소순'];
@@ -9,13 +10,11 @@ const keyOf = s => `${s.day} ${s.time}`;
 const byTime = (a, b) => days.indexOf(a.day) - days.indexOf(b.day) || a.time.localeCompare(b.time);
 const idOf = (c, slot) => `${c.id}-${slot.replace(/\D/g, '')}`;
 
-// 다른 탭에 다녀와도 고른 시간과 펼친 줄을 유지합니다.
-const st = { slot: '', open: '' };
+const st = { slot: '', open: '', area: '' };
 
-export async function render(el, app) {
-  const { esc, store, flag, warn } = app;
-  const [all, site] = await Promise.all([app.load('communities'), app.load('site')]);
-  const list = all.filter(app.visible);
+mount(async el => {
+  const [all, site, contacts] = await Promise.all([load('communities'), load('site'), load('contacts')]);
+  const list = all.filter(visible);
   const slots = [...new Map(list.flatMap(c => c.services).sort(byTime).map(s => [keyOf(s), s])).keys()];
   const at = slot => list.filter(c => c.services.some(s => keyOf(s) === slot));
   const busiest = slots.reduce((a, b) => at(b).length > at(a).length ? b : a);
@@ -24,11 +23,14 @@ export async function render(el, app) {
   const saved = store.get('communitiesView');
   st.kind = kinds.includes(saved.kind) ? saved.kind : kinds[0];
   st.sort = sorts.includes(saved.sort) ? saved.sort : sorts[0];
+  // communities.html#양재 처럼 들어오면 그 지역만 보여줍니다.
+  const wanted = decodeURIComponent(location.hash.slice(1));
+  if (areas.includes(wanted)) { st.area = wanted; st.kind = kinds[0]; }
 
   el.innerHTML = `
     <header class="band top"><div class="in">
-      <h1 tabindex="-1">온누리교회 대학청년 공동체 ${list.length}곳</h1>
-      <p class="lead">${esc(busiest)}에 ${at(busiest).length}곳으로 가장 많습니다. 시간이나 이름을 눌러 찾아보세요.</p>
+      <h1>공동체 ${list.length}곳의 예배 시간과 장소</h1>
+      <p>${esc(busiest)}에 ${at(busiest).length}곳으로 가장 많습니다. 시간이나 이름을 눌러 찾아보세요.</p>
       <div class="seg" id="kinds" role="group" aria-label="구분"></div>
       <div class="rail" id="rail" style="--slots:${slots.length}"></div>
     </div></header>
@@ -39,13 +41,13 @@ export async function render(el, app) {
       </div>
       <div id="list" style="padding-top:8px"></div>
     </div></div>
-    <footer class="band end"><div class="in">
+    <section class="band tint"><div class="in">
+      <h2>방문하기 전에</h2>
       <p>${esc(site.communitiesNote)}</p>
-      <p>출처: ${esc(site.communitiesSource.text)} <a href="${esc(site.communitiesSource.url)}" target="_blank" rel="noopener">홈페이지 보기</a></p>
-      <p>${esc(site.checkedAt)} 확인. ${esc(site.disclaimer)}</p>
-    </div></footer>`;
+      <p class="src">${esc(site.communitiesSource.text)} ${out(site.communitiesSource.url, '출처')} ${esc(site.checkedAt)} 확인</p>
+    </div></section>`;
   const $ = id => el.querySelector(`#${CSS.escape(id)}`);
-  const inKind = c => st.kind === '전체' || c.group === st.kind;
+  const inKind = c => (st.kind === '전체' || c.group === st.kind) && (!st.area || c.area === st.area);
 
   // 로고 사용 허락을 받으면 데이터에 "logo": "그림 경로"를 넣습니다. 없으면 이름 글자를 씁니다.
   const logo = c => c.logo
@@ -71,17 +73,18 @@ export async function render(el, app) {
     const nth = c.services.length > 1 && timed ? `<span class="part">${c.services.findIndex(s => keyOf(s) === slot) + 1}부</span>` : '';
     const when = c.services.map((s, i, a) => i && a[i - 1].day === s.day ? s.time : `${s.day[0]} ${s.time}`).join(', ');
     const lead = timed ? c.area : st.slot ? `${st.slot[0]} ${st.slot.split(' ')[1]}` : when;
-    const about = esc(c.about).replace('순모임', app.termLink('순', '순모임'));
+    const phone = visible(contacts) && contactOf(contacts, c)?.phone;
+    const about = esc(c.about).replace('순모임', termLink('순', '순모임'));
     return `<details class="fold place" data-id="${id}" id="r-${id}"${st.open === id ? ' open' : ''}>
       <summary>${logo(c)}<span class="name"><b>${esc(c.name)}</b>${c.nameKo ? `<span class="ko">${esc(c.nameKo)}</span>` : ''}${nth}${mine ? '<span class="mine">내 공동체</span>' : ''}</span>
         <span class="val"><b>${esc(lead)}</b>${esc(c.place)}</span><span class="act">${flag(c)}<span class="more"></span></span></summary>
       <div class="body"><p>${about}</p>
         <dl class="facts"><dt>시간</dt><dd>${c.services.map(keyOf).map(esc).join(', ')}</dd>
           <dt>장소</dt><dd>${esc(c.area)} ${esc(c.place)}${c.address ? `<br>${esc(c.address)}` : ''}</dd>
-          ${c.whoCanJoin ? `<dt>참여</dt><dd>${esc(c.whoCanJoin)}</dd>` : ''}</dl>
+          ${c.whoCanJoin ? `<dt>참여</dt><dd>${esc(c.whoCanJoin)}</dd>` : ''}
+          ${phone ? `<dt>문의</dt><dd>${tel(phone)}</dd>` : ''}</dl>
         ${warn(c)}
-        <div class="links"><a href="https://map.naver.com/p/search/${encodeURIComponent(c.mapQuery)}" target="_blank" rel="noopener">네이버 지도</a>${
-          c.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}</div>
+        <p class="links">${out(mapUrl(c), '네이버 지도')}${c.links.map(l => out(l.url, l.label)).join('')}</p>
         <button class="btn quiet" data-save="${esc(c.id)}" id="s-${id}">${mine ? '내 공동체에서 빼기' : '내 공동체로 저장'}</button>
       </div></details>`;
   }
@@ -95,7 +98,7 @@ export async function render(el, app) {
     $('list').innerHTML = groups.filter(([, x]) => x.length).map(([name, x]) =>
       `<section class="group"><h3>${esc(name)}<small>${x.length}곳</small></h3><div>${x.join('')}</div></section>`).join('')
       || '<p style="margin-top:28px">이 시간에는 해당 구분의 예배가 없습니다. 전체 보기를 눌러 다시 고르세요.</p>';
-    const scope = [st.slot, st.kind !== '전체' && st.kind].filter(Boolean).join(', ') || '전체';
+    const scope = [st.area, st.slot, st.kind !== '전체' && st.kind].filter(Boolean).join(', ') || '전체';
     $('count').textContent = `${scope} ${shown.length}곳`;
     $('reset').hidden = scope === '전체';
   }
@@ -111,7 +114,7 @@ export async function render(el, app) {
   }
 
   const scroll = (target, block) => target?.scrollIntoView({
-    behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block });
+    behavior: smooth(), block });
   const pick = (id, name) => $(id).addEventListener('click', e => {
     const button = e.target.closest('button');
     if (button) { st[name] = button.dataset.v; st.open = ''; update(); }
@@ -120,7 +123,8 @@ export async function render(el, app) {
   pick('sorts', 'sort');
 
   $('reset').addEventListener('click', () => {
-    st.kind = '전체'; st.slot = ''; st.open = '';
+    st.kind = '전체'; st.slot = ''; st.open = ''; st.area = '';
+    history.replaceState(null, '', location.pathname);
     update();
     $('scope').focus({ preventScroll: true });
   });
@@ -163,4 +167,5 @@ export async function render(el, app) {
   }, true);
 
   update();
-}
+  if (st.area) scroll($('scope'), 'start');
+});
