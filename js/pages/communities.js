@@ -1,4 +1,4 @@
-// 공동체 찾기. reference/onnuri-communities.html의 동작을 옮겼습니다.
+// 공동체 찾기.
 import { mount, store, load, esc, visible, flag, warn, out, termLink, smooth } from '../app.js';
 import { mapUrl, tel, contactOf } from '../parts.js';
 

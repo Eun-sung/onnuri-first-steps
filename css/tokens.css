@@ -1,4 +1,4 @@
-/* reference/onnuri-communities.html의 :root 값입니다.
+/* 처음 참고한 공동체 페이지의 색과 글꼴 값입니다.
    light-dark()를 모르는 조금 오래된 휴대폰에서도 색이 나오도록 미디어 쿼리로 나눴습니다. */
 :root {
   color-scheme: light dark;
