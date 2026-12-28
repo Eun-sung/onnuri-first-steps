@@ -31,6 +31,7 @@
 - 내용은 모두 `data/*.json`에 두고 화면 코드에 직접 쓰지 않습니다. 페이지 제목과 머리말, 꼬리말만 HTML에 있습니다.
 - 진행 상황, 내 공동체, 사용자 구분은 `localStorage`에만 저장합니다. 로그인, 서버, 개인정보 수집은 없습니다.
 - 한 번 연 뒤에는 오프라인에서도 보입니다. 파일을 더하면 `sw.js`의 `SHELL`에도 적습니다.
+- `main`에 올리면 GitHub Pages가 https://eun-sung.github.io/onnuri-first-steps/ 에 배포합니다. `docs/`, `.claude/`, `CLAUDE.md`, `README.md`는 웹에 올리지 않습니다(`_config.yml`). 저장소는 공개이므로 허락받지 않은 로고가 든 `reference/`는 넣지 않습니다.
 - 로컬 실행: `npx serve .` 숨긴 항목까지 보려면 `http://localhost:3000/leaders?draft`처럼 엽니다.
 
 ```
@@ -65,7 +66,6 @@ manifest.webmanifest  sw.js
 1. `docs/sources.md`의 "교회에 확인할 내용"을 확인하고 데이터를 고칩니다.
 2. 교회가 준 자료로 순모임 준비와 대학청년 순장 훈련을 채웁니다.
 3. 공개 전 검토를 세 번 합니다: 사실관계, 휴대폰 화면, 처음 온 사람의 눈으로 읽기.
-4. 웹에 공개할 때 `docs/`, `.claude/`, `CLAUDE.md`는 빼고 배포합니다. `sh scripts/build-site.sh <폴더>`가 올릴 파일만 담습니다. 처음 참고한 페이지(`reference/`)는 허락받지 않은 로고가 들어 있어 이 저장소에 넣지 않았습니다.
 
 ## 완료 기준
 

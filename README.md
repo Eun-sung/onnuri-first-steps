@@ -2,7 +2,9 @@
 
 온누리교회 대학청년부에 처음 온 새가족과 새 리더를 돕는 반응형 웹사이트입니다. 교회 공식 사이트가 아닙니다.
 
-## 열어 보기
+사이트: https://eun-sung.github.io/onnuri-first-steps/
+
+## 내 컴퓨터에서 열기
 
 ```bash
 npx serve .
