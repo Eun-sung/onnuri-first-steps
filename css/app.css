@@ -86,6 +86,14 @@ p + .course { margin-top: 16px; }
 .stairs li:nth-child(5)::before { color: inherit; }
 .stairs h3 { margin: 4px 0 8px; }
 .stairs p { font-size: var(--t-sm); line-height: 1.55; }
+/* 다섯 칸이 좁아지는 태블릿과 휴대폰에서는 세로로 놓습니다 */
+@media (max-width: 1040px) {
+  .stairs { grid-template-columns: 1fr; }
+  .stairs li { min-height: 0; border-radius: var(--radius-s); padding: 14px 16px 16px 48px; position: relative; margin-left: calc(var(--n) * 10px); }
+  .stairs li::before { position: absolute; left: 18px; }
+  .stairs h3 { margin: 0 0 2px; }
+  .stairs p { font-size: var(--t-body); }
+}
 .steps li { padding: 12px 0; border-top: 1px solid var(--line); max-width: 38em; }
 .words > div { padding: 18px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 9em 1fr; gap: 0 20px; max-width: 58em; }
 .words dt { font-weight: 800; }
@@ -142,13 +150,14 @@ p + .course { margin-top: 16px; }
 .areas span { font-size: var(--t-sm); font-weight: 400; letter-spacing: 0; color: var(--mute); }
 
 /* 넓은 화면에서는 문을 제목 오른쪽에 크게 둡니다 */
-@media (min-width: 761px) {
+@media (min-width: 961px), (min-width: 761px) and (orientation: landscape) {
   .hero { min-height: min(calc(100svh - 68px), 860px); }
   .scene { position: absolute; inset: auto 0 0; height: 78%; min-height: 0; margin: 0; }
   .scene svg { overflow: visible; }
   .scene .mid, .scene .near { left: 26%; }
   .hero h1 { font-size: clamp(40px, 6vw, 88px); }
 }
+@media (min-width: 761px) and (max-width: 960px) and (orientation: landscape) { .hero h1 { font-size: 4.6vw; } }
 
 /* 스크롤하면 앞의 사람들이 뒤의 언덕보다 빨리 움직입니다 */
 @supports (animation-timeline: scroll()) {
@@ -208,11 +217,6 @@ p + .course { margin-top: 16px; }
   .toc ul { position: static; display: flex; flex-wrap: wrap; gap: 0 20px; margin-bottom: 36px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
   .guide section + section { margin-top: 56px; }
   .words > div, .timeline li { grid-template-columns: 1fr; }
-  .stairs { grid-template-columns: 1fr; }
-  .stairs li { min-height: 0; border-radius: var(--radius-s); padding: 14px 16px 16px 48px; position: relative; margin-left: calc(var(--n) * 10px); }
-  .stairs li::before { position: absolute; left: 18px; }
-  .stairs h3 { margin: 0 0 2px; }
-  .stairs p { font-size: var(--t-body); }
   .course li { grid-template-columns: 5.5em 1fr; gap: 0 12px; }
   .phones li { grid-template-columns: 1fr; }
   .areas { gap: 0 16px; }
