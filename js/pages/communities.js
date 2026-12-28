@@ -13,7 +13,7 @@ const idOf = (c, slot) => `${c.id}-${slot.replace(/\D/g, '')}`;
 const st = { slot: '', open: '', area: '' };
 
 mount(async el => {
-  const [all, site, contacts] = await Promise.all([load('communities'), load('site'), load('contacts')]);
+  const [all, site, contacts, directions] = await Promise.all([load('communities'), load('site'), load('contacts'), load('directions')]);
   const list = all.filter(visible);
   const slots = [...new Map(list.flatMap(c => c.services).sort(byTime).map(s => [keyOf(s), s])).keys()];
   const at = slot => list.filter(c => c.services.some(s => keyOf(s) === slot));
@@ -74,6 +74,7 @@ mount(async el => {
     const when = c.services.map((s, i, a) => i && a[i - 1].day === s.day ? s.time : `${s.day[0]} ${s.time}`).join(', ');
     const lead = timed ? c.area : st.slot ? `${st.slot[0]} ${st.slot.split(' ')[1]}` : when;
     const phone = visible(contacts) && contactOf(contacts, c)?.phone;
+    const way = directions.items.find(d => visible(d) && d.communities.includes(c.id));
     const about = esc(c.about).replace('순모임', termLink('순', '순모임'));
     return `<details class="fold place" data-id="${id}" id="r-${id}"${st.open === id ? ' open' : ''}>
       <summary>${logo(c)}<span class="name"><b>${esc(c.name)}</b>${c.nameKo ? `<span class="ko">${esc(c.nameKo)}</span>` : ''}${nth}${mine ? '<span class="mine">내 공동체</span>' : ''}</span>
@@ -84,7 +85,7 @@ mount(async el => {
           ${c.whoCanJoin ? `<dt>참여</dt><dd>${esc(c.whoCanJoin)}</dd>` : ''}
           ${phone ? `<dt>문의</dt><dd>${tel(phone)}</dd>` : ''}</dl>
         ${warn(c)}
-        <p class="links">${out(mapUrl(c), '네이버 지도')}${c.links.map(l => out(l.url, l.label)).join('')}</p>
+        <p class="links">${way ? `<a href="newcomers.html#${way.id}">오시는 길</a>` : ''}${out(mapUrl(c), '네이버 지도')}${c.links.map(l => out(l.url, l.label)).join('')}</p>
         <button class="btn quiet" data-save="${esc(c.id)}" id="s-${id}">${mine ? '내 공동체에서 빼기' : '내 공동체로 저장'}</button>
       </div></details>`;
   }

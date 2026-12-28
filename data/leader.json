@@ -1,11 +1,29 @@
 {
   "coreCourses": {
     "items": [
-      "큐티스쿨",
-      "일대일 양육자반",
-      "OBC",
-      "순장학교",
-      "와이미션"
+      {
+        "name": "큐티스쿨",
+        "about": "매일 말씀을 묵상하는 큐티를 배웁니다.",
+        "term": "큐티(QT)"
+      },
+      {
+        "name": "일대일 양육자반",
+        "about": "일대일로 다른 사람을 돕는 양육자가 되기 위한 과정입니다.",
+        "term": "일대일"
+      },
+      {
+        "name": "OBC",
+        "about": "요한복음, 갈라디아서, 로마서, 하나님의 성품을 공부하며 성경적 세계관을 배웁니다."
+      },
+      {
+        "name": "순장학교",
+        "about": "순을 섬기는 리더십을 배웁니다. 캠퍼스마다 따로 엽니다.",
+        "term": "순장"
+      },
+      {
+        "name": "와이미션",
+        "about": "Why Mission. 사도행전에 나오는 선교의 정신을 배웁니다."
+      }
     ],
     "source": "https://www.onnuri.org/community/education-introduce",
     "status": "confirmed"

@@ -38,17 +38,35 @@
     }
   ],
   "steps": [
-    "대학청년부 예배에 참여합니다.",
-    "예배 후 새가족 첫 모임에 갑니다. 이날이 1주차입니다.",
-    "7주차까지 모두 참여합니다.",
-    "등록을 마치면 공동체의 만남의 잔치에 초대됩니다."
+    {
+      "title": "예배에 참여합니다",
+      "text": "마음에 드는 공동체의 대학청년부 예배에 갑니다."
+    },
+    {
+      "title": "새가족 첫 모임에 갑니다",
+      "text": "예배가 끝난 뒤 열립니다. 이날이 1주차입니다."
+    },
+    {
+      "title": "7주 과정을 마칩니다",
+      "text": "모든 주차에 참여해야 등록할 수 있습니다."
+    },
+    {
+      "title": "만남의 잔치에 갑니다",
+      "text": "공동체 목회자와 함께 식사하며 인사합니다."
+    },
+    {
+      "title": "순모임에 함께합니다",
+      "text": "공동체 등록을 마치면 매주 모이는 순모임에 들어갑니다.",
+      "source": "https://www.onnuri.org/about-onnuri/service-times/college-and-young-adult-2"
+    }
   ],
-  "bring": "필기도구. 교재는 교회에서 줍니다.",
+  "bring": "필기도구만 가져오시면 됩니다. 교재는 교회에서 줍니다.",
   "adultCourse": {
     "weeks": 8,
     "url": "https://www.onnuri.org/visitors/membership-registration/adult"
   },
   "source": "https://www.onnuri.org/visitors/membership-registration/college-and-young-adult/",
   "status": "confirmed",
-  "checkedAt": "2026-12-28"
+  "checkedAt": "2026-12-28",
+  "after": "만남의 잔치는 한두 달에 한 번 열립니다. 시간과 장소는 교회에서 따로 연락합니다. 그다음부터는 매주 순모임에 함께합니다."
 }

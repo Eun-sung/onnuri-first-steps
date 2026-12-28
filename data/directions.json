@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "id": "seobinggo",
+      "name": "서빙고 온누리교회",
+      "address": "서울 용산구 이촌로 347-11",
+      "phone": "02-793-9686",
+      "communities": [
+        "joseph",
+        "sns"
+      ],
+      "ways": [
+        [
+          "서빙고역",
+          "경의중앙선 서빙고역 2번 출구에서 신동아아파트 쪽으로 걸어옵니다."
+        ],
+        [
+          "이촌역",
+          "4호선 이촌역 4번 출구 건너편에서 버스 100, 2016, 3012, 6211번을 타고 신동아아파트 정류장에서 내립니다."
+        ],
+        [
+          "주차",
+          "교회 주차장은 무료입니다. 주일 예배 전후 30분에 많이 붐빕니다."
+        ]
+      ],
+      "source": "https://www.onnuri.org/about-onnuri/maps-and-parking/seobinggo-campus",
+      "status": "confirmed"
+    },
+    {
+      "id": "yangjae",
+      "name": "양재 온누리교회",
+      "address": "서울 서초구 바우뫼로31길 70",
+      "phone": "02-573-9686",
+      "communities": [
+        "hub",
+        "joshua",
+        "j4u"
+      ],
+      "ways": [
+        [
+          "양재역",
+          "3호선·신분당선 양재역 9, 10, 11번 출구로 나와 성남 방면으로 500m 걷습니다. 서초 주민센터를 지나 오른쪽 골목으로 200m 들어옵니다."
+        ],
+        [
+          "셔틀버스",
+          "일요일 6:30부터 16:30까지 양재역 주차장 1층에서 탑니다. 12시부터 13시까지는 쉽니다."
+        ]
+      ],
+      "source": "https://www.onnuri.org/about-onnuri/maps-and-parking/yangjae-campus",
+      "status": "confirmed"
+    },
+    {
+      "id": "dogok",
+      "name": "도곡교육관(숙명여고 강당)",
+      "address": "서울 강남구 남부순환로 2807",
+      "communities": [
+        "caleb"
+      ],
+      "ways": [
+        [
+          "도곡역",
+          "3호선·수인분당선 도곡역 1번 출구로 나와 숙명여고 정문으로 들어옵니다."
+        ]
+      ],
+      "source": "https://www.onnuri.org/about-onnuri/maps-and-parking/yangjae-campus",
+      "status": "confirmed"
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}

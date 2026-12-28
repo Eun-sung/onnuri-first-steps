@@ -28,8 +28,46 @@
       ]
     }
   ],
-  "campusNote": "캠퍼스 공동체는 각 캠퍼스 홈페이지에서 확인합니다.",
+  "campusNote": "캠퍼스 공동체는 각 캠퍼스 홈페이지에서 확인하세요.",
   "source": "https://www.onnuri.org/visitors/membership-registration/college-and-young-adult/",
   "status": "confirmed",
-  "checkedAt": "2026-12-28"
+  "checkedAt": "2026-12-28",
+  "campuses": [
+    {
+      "label": "강동",
+      "url": "https://gd.onnuri.or.kr/"
+    },
+    {
+      "label": "대전",
+      "url": "https://dj.onnuri.or.kr/"
+    },
+    {
+      "label": "수원",
+      "url": "https://sw.onnuri.or.kr/"
+    },
+    {
+      "label": "용인",
+      "url": "https://yi.onnuri.or.kr/"
+    },
+    {
+      "label": "평택",
+      "url": "https://kpt.onnuri.or.kr/"
+    },
+    {
+      "label": "남양주",
+      "url": "https://nyj.onnuri.or.kr/"
+    },
+    {
+      "label": "인천",
+      "url": "https://icn.onnuri.or.kr/"
+    },
+    {
+      "label": "영종",
+      "url": "https://iyj.onnuri.or.kr/"
+    },
+    {
+      "label": "부천",
+      "url": "https://bc.onnuri.or.kr/"
+    }
+  ]
 }

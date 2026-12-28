@@ -1,12 +1,12 @@
 // 인터넷이 되면 항상 새 내용을 받고, 안 되면 저장해 둔 것을 보여줍니다.
-const CACHE = 'first-steps-v2';
+const CACHE = 'first-steps-v3';
 const SHELL = [
   './', 'communities.html', 'newcomers.html', 'leaders.html', 'church.html', 'help.html',
   'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'css/tokens.css', 'css/app.css',
   'js/app.js', 'js/store.js', 'js/parts.js', 'js/pages/home.js', 'js/pages/communities.js',
   'js/pages/newcomers.js', 'js/pages/leaders.js', 'js/pages/church.js', 'js/pages/help.js',
   'data/site.json', 'data/communities.json', 'data/newcomer-course.json', 'data/leader.json',
-  'data/glossary.json', 'data/contacts.json', 'data/history.json', 'data/faq.json',
+  'data/glossary.json', 'data/contacts.json', 'data/history.json', 'data/faq.json', 'data/directions.json',
 ];
 const FONTS = ['https://fonts.googleapis.com', 'https://fonts.gstatic.com'];
 

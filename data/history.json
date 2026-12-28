@@ -1,5 +1,113 @@
 {
-  "events": [],
-  "vision": [],
+  "events": [
+    {
+      "date": "1984년",
+      "title": "열두 가정이 모이다",
+      "text": "한남동 한국기독교선교원에서 하용조 목사와 열두 가정이 함께 기도하고 제자훈련을 시작했습니다.",
+      "source": "https://www.onnuri.org/about-onnuri/church-introduction/onnuris-history",
+      "status": "confirmed"
+    },
+    {
+      "date": "1985년 10월 6일",
+      "title": "창립예배를 드리다",
+      "text": "78명이 모여 온누리교회의 첫 예배를 드렸습니다.",
+      "source": "https://www.onnuri.org/about-onnuri/church-introduction/onnuris-history",
+      "status": "confirmed"
+    },
+    {
+      "date": "1987년 7월 19일",
+      "title": "본당에 들어가다",
+      "text": "가건물에서 예배하던 교회가 본당을 마련했습니다. 입당 예배에 2,520명이 참석했습니다.",
+      "source": "https://www.onnuri.org/about-onnuri/church-introduction/onnuris-history",
+      "status": "confirmed"
+    },
+    {
+      "date": "1992~1993년",
+      "title": "2000/10000 비전을 세우다",
+      "text": "선교사 2,000명과 전문 사역자 10,000명을 세우겠다는 비전입니다.",
+      "source": "https://www.onnuri.org/about-onnuri/church-introduction/onnuris-history",
+      "status": "confirmed"
+    },
+    {
+      "date": "1994~1996년",
+      "title": "지역별 공동체로 모이다",
+      "text": "사는 지역을 기준으로 14개 공동체를 만들었습니다.",
+      "source": "https://www.onnuri.org/about-onnuri/church-introduction/onnuris-history",
+      "status": "confirmed"
+    },
+    {
+      "date": "1997~2002년",
+      "title": "양재로 넓히다",
+      "text": "2000/10000 비전을 위해 양재에서도 예배를 드리기 시작했습니다.",
+      "source": "https://www.onnuri.org/about-onnuri/church-introduction/onnuris-history",
+      "status": "confirmed"
+    },
+    {
+      "date": "2002년 이후",
+      "title": "Acts29 비전을 선포하다",
+      "text": "교회가 교회를 세운다는 뜻으로, 국내 캠퍼스 교회와 해외 비전교회를 세우기 시작했습니다.",
+      "source": "https://www.onnuri.org/about-onnuri/church-introduction/onnuris-history",
+      "status": "confirmed"
+    },
+    {
+      "date": "2005년",
+      "title": "CGN을 시작하다",
+      "text": "선교 방송 CGN이 문을 열었고, 안산에 온누리M센터도 열었습니다.",
+      "source": "https://www.onnuri.org/about-onnuri/church-introduction/onnuris-history",
+      "status": "confirmed"
+    },
+    {
+      "date": "2010년",
+      "title": "비전빌리지를 열다",
+      "text": "선교사를 훈련하고, 안식년을 맞은 선교사가 쉬어 가는 곳입니다.",
+      "source": "https://www.onnuri.org/about-onnuri/church-introduction/onnuris-history",
+      "status": "confirmed"
+    },
+    {
+      "date": "2011년 8월 2일",
+      "title": "하용조 목사가 세상을 떠나다",
+      "text": "창립부터 교회를 이끈 목회자입니다. 당시 등록교인은 82,559명이었습니다.",
+      "source": "https://www.onnuri.org/about-onnuri/church-introduction/onnuris-history",
+      "status": "confirmed"
+    }
+  ],
+  "vision": [
+    {
+      "title": "Acts29: 사도행전은 끝나지 않았습니다",
+      "text": "성경의 사도행전(Acts)은 28장에서 끝납니다. Acts29는 그다음 장을 오늘의 교회가 이어서 써 간다는 뜻입니다. 온누리교회가 창립 때부터 품은 비전에 붙인 이름입니다.",
+      "source": "https://www.onnuri.org/about-onnuri/church-introduction/onnuris-vision",
+      "status": "confirmed"
+    },
+    {
+      "title": "비전을 실천하는 네 가지 길",
+      "text": "지역에 들어가 약한 교회를 돕는 비전교회, 미디어로 복음을 전하는 CGN, 선교사를 훈련하는 비전빌리지, 외국인 노동자와 탈북민 등을 돕는 사회참여입니다.",
+      "source": "https://www.onnuri.org/about-onnuri/church-introduction/onnuris-vision",
+      "status": "confirmed"
+    },
+    {
+      "title": "예배, 성령, 선교의 공동체",
+      "text": "온누리교회는 예수님이 주인이신 공동체를 목회의 바탕으로 삼습니다. 이를 예배 공동체, 성령 공동체, 선교 공동체라는 세 가지 말로 설명합니다.",
+      "source": "https://www.onnuri.org/about-onnuri/church-introduction/onnuris-ministry-philosophy",
+      "status": "confirmed"
+    }
+  ],
+  "campuses": {
+    "text": "서빙고와 양재 외에 국내에 캠퍼스 교회가 11곳 있습니다.",
+    "items": [
+      "부천",
+      "수원",
+      "대전",
+      "남양주",
+      "평택",
+      "인천",
+      "강동",
+      "용인",
+      "영종",
+      "제주",
+      "서산"
+    ],
+    "source": "https://www.onnuri.org/about-onnuri/service-times/vision-campuses",
+    "status": "confirmed"
+  },
   "checkedAt": "2026-12-28"
 }

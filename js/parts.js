@@ -56,7 +56,13 @@ export async function contactList() {
   const name = id => communities.find(c => c.id === id)?.name ?? id;
   return `<ul class="phones">${contacts.items.map(x =>
     `<li>${tel(x.phone)}<span>${x.communities.map(name).map(esc).join(', ')}</span></li>`).join('')}</ul>
-    <p>${esc(contacts.campusNote)}</p>${warn(contacts)}`;
+    <p>${esc(contacts.campusNote)}</p><p class="links">${contacts.campuses.map(c => out(c.url, c.label)).join('')}</p>${warn(contacts)}`;
+}
+
+// 접힌 줄로 바로 들어오면 펼쳐 줍니다.
+export function openTarget() {
+  const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (target?.matches('details')) target.open = true;
 }
 
 // 긴 페이지의 목차와 본문. sections: [id, 제목, HTML]. HTML이 비면 빼고 그립니다.

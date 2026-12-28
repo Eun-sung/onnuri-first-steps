@@ -75,13 +75,22 @@ button { background: none; border: 0; padding: 0; }
 .phones + p { margin-top: 12px; }
 .course li { display: grid; grid-template-columns: 7.5em 1fr; gap: 0 20px; padding: 14px 0; border-top: 1px solid var(--line); max-width: 52em; }
 p + .course { margin-top: 16px; }
-.steps { counter-reset: n; display: grid; gap: 14px; }
-.steps li { counter-increment: n; position: relative; padding-left: 48px; min-height: 34px; padding-top: 3px; max-width: 38em; }
-.steps li::before { content: counter(n); position: absolute; left: 0; top: 0; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 41%; background: var(--lav); color: var(--vio); font-weight: 800; }
+.facts.wide { grid-template-columns: 5.5em 1fr; }
+/* 오시는 순서: 넓은 화면에서는 첫 그림처럼 계단으로 올라갑니다 */
+.stairs { counter-reset: n; display: grid; grid-template-columns: repeat(5, 1fr); align-items: end; gap: 6px; }
+.stairs li { counter-increment: n; background: var(--lav); border-radius: var(--radius-s) var(--radius-s) 0 0; padding: 14px 14px 20px; min-height: calc(176px + 34px * var(--n)); }
+.stairs li:nth-child(1) { --n: 0; } .stairs li:nth-child(2) { --n: 1; } .stairs li:nth-child(3) { --n: 2; } .stairs li:nth-child(4) { --n: 3; }
+.stairs li:nth-child(5) { --n: 4; background: var(--vio); color: var(--bg); }
+.stairs li:nth-child(5) a { color: inherit; }
+.stairs li::before { content: counter(n); font-weight: 800; color: var(--vio); }
+.stairs li:nth-child(5)::before { color: inherit; }
+.stairs h3 { margin: 4px 0 8px; }
+.stairs p { font-size: var(--t-sm); line-height: 1.55; }
+.steps li { padding: 12px 0; border-top: 1px solid var(--line); max-width: 38em; }
 .words > div { padding: 18px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 9em 1fr; gap: 0 20px; max-width: 58em; }
 .words dt { font-weight: 800; }
 .words > div:target { background: var(--lav); }
-.timeline li { display: grid; grid-template-columns: 7.5em 1fr; gap: 4px 20px; padding: 20px 0; border-top: 1px solid var(--line); }
+.timeline li { display: grid; grid-template-columns: 9.5em 1fr; gap: 4px 20px; padding: 20px 0; border-top: 1px solid var(--line); }
 .timeline li > b { font-variant-numeric: tabular-nums; }
 #vision h3:not(h2 + h3) { margin-top: 32px; }
 
@@ -89,7 +98,7 @@ p + .course { margin-top: 16px; }
 .guide { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 0 72px; }
 .guide section + section { margin-top: 72px; }
 .toc ul { position: sticky; top: 92px; }
-.toc a { display: flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: none; }
+.toc a { display: flex; align-items: center; min-height: 44px; min-width: 44px; font-weight: 600; text-decoration: none; }
 .toc a:hover { text-decoration: underline; }
 
 /* 접었다 펴는 줄: details.fold > summary + .body */
@@ -199,6 +208,11 @@ p + .course { margin-top: 16px; }
   .toc ul { position: static; display: flex; flex-wrap: wrap; gap: 0 20px; margin-bottom: 36px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
   .guide section + section { margin-top: 56px; }
   .words > div, .timeline li { grid-template-columns: 1fr; }
+  .stairs { grid-template-columns: 1fr; }
+  .stairs li { min-height: 0; border-radius: var(--radius-s); padding: 14px 16px 16px 48px; position: relative; margin-left: calc(var(--n) * 10px); }
+  .stairs li::before { position: absolute; left: 18px; }
+  .stairs h3 { margin: 0 0 2px; }
+  .stairs p { font-size: var(--t-body); }
   .course li { grid-template-columns: 5.5em 1fr; gap: 0 12px; }
   .phones li { grid-template-columns: 1fr; }
   .areas { gap: 0 16px; }

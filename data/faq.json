@@ -1,4 +1,47 @@
 {
-  "items": [],
+  "items": [
+    {
+      "q": "등록하지 않아도 예배에 갈 수 있나요?",
+      "a": "네. 공동체에 속해 있지 않아도 누구나 예배에 참여할 수 있습니다. 교회에 소속되고 싶을 때 7주 새가족 과정을 시작하면 됩니다.",
+      "source": "https://www.onnuri.org/about-onnuri/service-times/college-and-young-adult-2",
+      "status": "confirmed"
+    },
+    {
+      "q": "나이 기준이 있나요?",
+      "a": "20세 이상의 청년이면 대학부나 청년부 공동체에 속합니다. 홈페이지에 공동체마다 다른 나이 기준은 나와 있지 않습니다. 기혼자와 33세 이상 미혼을 위한 성인 공동체는 따로 있습니다.",
+      "source": "https://www.onnuri.org/about-onnuri/service-times/college-and-young-adult-2",
+      "status": "confirmed"
+    },
+    {
+      "q": "공동체는 어떻게 고르나요?",
+      "a": "원하는 공동체를 직접 고릅니다. 시간과 장소가 맞는 예배에 먼저 가 본 뒤, 그 공동체에서 새가족 과정을 시작하면 됩니다.",
+      "source": "https://www.onnuri.org/visitors/faq/서빙고",
+      "status": "confirmed"
+    },
+    {
+      "q": "다른 교회에 다녔어도 7주 과정을 들어야 하나요?",
+      "a": "네. 다른 교회에 등록했던 분도 온누리교회 등록교인이 되려면 7주 과정을 마쳐야 합니다.",
+      "source": "https://www.onnuri.org/visitors/membership-registration/college-and-young-adult/",
+      "status": "confirmed"
+    },
+    {
+      "q": "한 주 빠지면 어떻게 하나요?",
+      "a": "7주 과정은 모두 참여해야 합니다. 빠진 주차를 언제 들을 수 있는지는 공동체마다 다를 수 있으니 문의 전화로 확인하세요.",
+      "source": "https://www.onnuri.org/visitors/membership-registration/college-and-young-adult/",
+      "status": "confirmed"
+    },
+    {
+      "q": "이미 등록교인인데 대학청년부에 들어가고 싶어요.",
+      "a": "대학청년부 공동체 사무실에 신청합니다. 서빙고는 02-3215-3759, 양재는 02-570-7521입니다.",
+      "source": "https://www.onnuri.org/about-onnuri/service-times/college-and-young-adult-2",
+      "status": "confirmed"
+    },
+    {
+      "q": "차를 가져가도 되나요?",
+      "a": "서빙고 교회 주차장은 무료지만 주일 예배 전후 30분에 많이 붐빕니다. 교회는 대중교통 이용을 권합니다.",
+      "source": "https://www.onnuri.org/about-onnuri/maps-and-parking/seobinggo-campus",
+      "status": "confirmed"
+    }
+  ],
   "checkedAt": "2026-12-28"
 }
