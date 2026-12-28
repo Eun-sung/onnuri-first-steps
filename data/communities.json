@@ -3,6 +3,7 @@
     "id": "hub",
     "name": "Hub",
     "nameKo": "허브",
+    "mark": "Hub",
     "group": "대학부",
     "services": [
       {
@@ -34,6 +35,7 @@
     "id": "haneul",
     "name": "Haneul",
     "nameKo": "하늘",
+    "mark": "하늘",
     "group": "대학부",
     "services": [
       {
@@ -58,6 +60,7 @@
       }
     ],
     "status": "conflict",
+    "statusFlag": "시간 확인",
     "statusNote": "홈페이지에는 일요일 16:30으로 나옵니다. 여기서는 앱의 16:00를 적었습니다.",
     "checkedAt": "2026-12-28"
   },
@@ -65,6 +68,7 @@
     "id": "pole2",
     "name": "Pole2",
     "nameKo": "폴투",
+    "mark": "Pole2",
     "group": "대학부",
     "services": [
       {
@@ -96,6 +100,7 @@
     "id": "cross",
     "name": "Cross",
     "nameKo": "SNS 크로스",
+    "mark": "Cross",
     "group": "청년부",
     "services": [
       {
@@ -127,6 +132,7 @@
     "id": "joseph",
     "name": "Joseph",
     "nameKo": "요셉",
+    "mark": "요셉",
     "group": "청년부",
     "services": [
       {
@@ -151,6 +157,7 @@
       }
     ],
     "status": "conflict",
+    "statusFlag": "시간 확인",
     "statusNote": "홈페이지에는 토요일 16:00로 나옵니다. 여기서는 앱의 17:00를 적었습니다.",
     "checkedAt": "2026-12-28"
   },
@@ -158,6 +165,7 @@
     "id": "w",
     "name": "W",
     "nameKo": "더블유",
+    "mark": "W",
     "group": "청년부",
     "services": [
       {
@@ -197,6 +205,7 @@
     "id": "gil",
     "name": "Gil",
     "nameKo": "길",
+    "mark": "Gil",
     "group": "청년부",
     "services": [
       {
@@ -228,6 +237,7 @@
     "id": "sns",
     "name": "Salt&Shine",
     "nameKo": "SNS",
+    "mark": "SNS",
     "group": "청년부",
     "services": [
       {
@@ -259,6 +269,7 @@
     "id": "joshua",
     "name": "Joshua",
     "nameKo": "여호수아",
+    "mark": "여호수아",
     "group": "청년부",
     "services": [
       {
@@ -286,6 +297,7 @@
     "id": "j4u",
     "name": "J4U",
     "nameKo": "제이포유",
+    "mark": "J4U",
     "group": "청년부",
     "services": [
       {
@@ -317,6 +329,7 @@
     "id": "caleb",
     "name": "Caleb",
     "nameKo": "갈렙",
+    "mark": "갈렙",
     "group": "청년부",
     "services": [
       {
@@ -352,6 +365,7 @@
     "id": "chplus",
     "name": "CH Plus",
     "nameKo": "씨에이치 플러스",
+    "mark": "CH+",
     "group": "청년부",
     "services": [
       {
@@ -387,6 +401,7 @@
     "id": "seed",
     "name": "수원 Seed",
     "nameKo": "",
+    "mark": "Seed",
     "group": "캠퍼스",
     "services": [
       {
@@ -414,6 +429,7 @@
     "id": "his",
     "name": "수원 HIS",
     "nameKo": "",
+    "mark": "HIS",
     "group": "캠퍼스",
     "services": [
       {
@@ -441,6 +457,7 @@
     "id": "belief",
     "name": "대전 Belief",
     "nameKo": "",
+    "mark": "Bel",
     "group": "캠퍼스",
     "services": [
       {
@@ -468,6 +485,7 @@
     "id": "dreamers",
     "name": "대전 Dreamers",
     "nameKo": "",
+    "mark": "Dre",
     "group": "캠퍼스",
     "services": [
       {
@@ -488,6 +506,7 @@
       }
     ],
     "status": "conflict",
+    "statusFlag": "이름 확인",
     "statusNote": "홈페이지에는 공동체 이름 없이 젊은이예배로만 나옵니다. Belief가 대학부여서 남은 예배를 Dreamers로 보았습니다.",
     "checkedAt": "2026-12-28"
   },
@@ -495,6 +514,7 @@
     "id": "david",
     "name": "남양주 다윗",
     "nameKo": "",
+    "mark": "다윗",
     "group": "캠퍼스",
     "services": [
       {
@@ -522,6 +542,7 @@
     "id": "follow",
     "name": "양지 Follow",
     "nameKo": "",
+    "mark": "Fol",
     "group": "캠퍼스",
     "services": [
       {
@@ -549,6 +570,7 @@
     "id": "makers",
     "name": "평택 Makers",
     "nameKo": "",
+    "mark": "Mak",
     "group": "캠퍼스",
     "services": [
       {
@@ -580,6 +602,7 @@
     "id": "web",
     "name": "인천 Web",
     "nameKo": "",
+    "mark": "Web",
     "group": "캠퍼스",
     "services": [
       {
@@ -611,6 +634,7 @@
     "id": "onu",
     "name": "강동 On U",
     "nameKo": "온유",
+    "mark": "온유",
     "group": "캠퍼스",
     "services": [
       {
@@ -642,6 +666,7 @@
     "id": "promise",
     "name": "강동 Promise",
     "nameKo": "",
+    "mark": "Pro",
     "group": "캠퍼스",
     "services": [
       {
@@ -669,6 +694,7 @@
     "id": "way",
     "name": "영종 Way",
     "nameKo": "",
+    "mark": "Way",
     "group": "캠퍼스",
     "services": [
       {
@@ -693,6 +719,7 @@
       }
     ],
     "status": "conflict",
+    "statusFlag": "장소 확인",
     "statusNote": "유튜브에는 2층 언더우드홀로 나옵니다. 여기서는 홈페이지의 3층 백향목홀을 적었습니다.",
     "checkedAt": "2026-12-28"
   },
@@ -700,6 +727,7 @@
     "id": "dream",
     "name": "부천 Dream+",
     "nameKo": "",
+    "mark": "D+",
     "group": "캠퍼스",
     "services": [
       {
