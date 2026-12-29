@@ -35,7 +35,7 @@
 | 대전 Belief | 같음 | 14:30 2층 누리홀 | 홈페이지 https://dj.onnuri.or.kr/pages/worship · https://dj.onnuri.or.kr/pages/youngpeople · 주보 https://djonnuri.clickn.co.kr/boards/373/view |
 | 대전 Dreamers | 같음 | 14:30 6층 본당 | 위와 같음. 주보의 일요 4부에 "드리머스 청년부"가 적혀 있습니다 |
 | 남양주 다윗 | 같음 | 16:00 B2 본당 | 홈페이지 https://nyj.onnuri.or.kr/pages/serviceinform · https://nyj.onnuri.or.kr/pages/david · 주보 https://nyj.onnuri.or.kr/boards/694/view |
-| 양지 Follow | 같음 | 14:00 지하 1층 박모세홀 | 홈페이지 https://yi.onnuri.or.kr/pages/worship-information . 주보 https://yi.onnuri.or.kr/boards/396/view 에 보이는 면에는 대학청년 예배 안내가 없었습니다 |
+| 양지 Follow | 같음 | 14:00 지하 1층 박모세홀 | 홈페이지 https://yi.onnuri.or.kr/pages/worship-information · 주보 https://yi.onnuri.or.kr/boards/396/view 의 첨부 PDF https://yi.onnuri.or.kr/file/871281958 3쪽에 대학·청년부 예배 14:00 박모세홀 |
 | 평택 Makers | 같음 | 14:30 2층 본당 | 홈페이지 https://kpt.onnuri.or.kr/pages/worship-list · 주보 https://kpt.onnuri.or.kr/boards/487/view · 인스타그램 소개글 https://www.instagram.com/ptonnuri_makers/ (게시물은 로그인 없이 보지 못했습니다) |
 | 인천 Web | 같음 | 16:00 본당 | 홈페이지 https://icn.onnuri.or.kr/pages/worship-information · https://icn.onnuri.or.kr/pages/web · 2026-10 예배시간 개편 안내(대학청년은 변동 없음) https://icn.onnuri.or.kr/boards/994/view · 주보 https://icn.onnuri.or.kr/boards/1070/view · 유튜브 https://www.youtube.com/channel/UCUU97IX8msrro8KfNOYd7_A |
 | 강동 On U | 같음 | 14:00 10층 사랑홀 | 홈페이지 https://gd.onnuri.or.kr/pages/worship-information · https://gd.onnuri.or.kr/pages/college-and-young-adult · 유튜브 https://www.youtube.com/channel/UCB0WHzpmZwP60KbTA6aL-1g |
@@ -53,7 +53,7 @@
 4. (해결) 대전 Dreamers: 2026-12-26~27 주보에서 일요 4부(젊은이예배)가 "드리머스 청년부"인 것을 확인했습니다. 홈페이지 청년부 소개에는 "Dream Us"로 적혀 있습니다.
 5. 양지 Follow: 앱은 "양지", 홈페이지는 "용인" 캠퍼스로 표기
 6. (해결) 공동체 수: 홈페이지는 대학 3곳과 청년 8곳, 모두 11곳입니다. Cross가 SNS공동체의 1부 예배라서 앱에서는 청년부가 9곳으로 보입니다.
-7. 양지 Follow 주소: 앱과 홈페이지 꼬리말은 "양지면 추계리 239", 2026-12-26 주보는 "양지읍 주계로 62". 같은 곳의 지번과 도로명 주소인지 확인하지 못해 그대로 두었습니다.
+7. 양지 Follow 주소: 앱과 홈페이지 꼬리말은 "양지면 추계리 239", 2026-12-26 주보는 "양지읍 추계로 62". 같은 곳의 지번과 도로명 주소인지 확인하지 못해 그대로 두었습니다.
 
 ## 오래된 내용 (공개 전 교회에 확인)
 
