@@ -65,9 +65,13 @@ export const courseList = course => `<ol class="course">${course.weeks.map(w =>
 export async function contactList() {
   const [contacts, communities] = await Promise.all([load('contacts'), load('communities')]);
   if (!visible(contacts)) return '<p>확인된 번호가 아직 없습니다.</p>';
-  const name = id => communities.find(c => c.id === id)?.name ?? id;
+  // 공동체 페이지처럼 영어 이름 뒤에 한글 이름을 붙입니다
+  const name = id => {
+    const c = communities.find(x => x.id === id);
+    return c?.nameKo ? `${esc(c.name)} <span class="ko">${esc(c.nameKo)}</span>` : esc(c?.name ?? id);
+  };
   return `<ul class="phones">${contacts.items.map(x =>
-    `<li>${tel(x.phone)}<span>${x.communities.map(name).map(esc).join(', ')}</span></li>`).join('')}</ul>
+    `<li>${tel(x.phone)}<span>${x.communities.map(name).join(', ')}</span></li>`).join('')}</ul>
     <p>${esc(contacts.campusNote)}</p><p class="links">${contacts.campuses.map(c => out(c.url, c.label)).join('')}</p>${warn(contacts)}`;
 }
 

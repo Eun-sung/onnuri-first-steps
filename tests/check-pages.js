@@ -94,14 +94,26 @@ async function main() {
       }).length);
       ok(!unnamed, '시간 버튼 이름이 보이는 글자로 시작합니다');
 
-      await go('communities.html#양재', '#reset:not([hidden])');
-      ok(!(await page.locator('#scope').ariaSnapshot()).includes('전체 보기'), '"전체 보기" 버튼은 제목에 섞이지 않습니다');
-
       await go('newcomers.html', '.weeks');
       await page.$eval('.now', e => e.dataset.same = '1');
       await page.click('#week-1');
       ok(await page.$eval('.now', e => e.dataset.same === '1' && e.textContent.includes('2주차')), '바뀐 주차를 알리는 영역이 유지됩니다');
       ok(await page.getAttribute('#week-2', 'aria-current') === 'step', '지금 주차 버튼을 알려 줍니다');
+
+      await go('communities.html#양재', '#reset:not([hidden])');
+      ok(!(await page.locator('#scope').ariaSnapshot()).includes('전체 보기'), '"전체 보기" 버튼은 제목에 섞이지 않습니다');
+      await context.close();
+    },
+    async 문의() {
+      const { context, page, text, go } = await open({ viewport: { width: 320, height: 640 } });
+      const ids = load('contacts').items.flatMap(x => x.communities);
+      const named = communities.filter(c => ids.includes(c.id)).map(c => [c.name, c.nameKo].filter(Boolean).join(' '));
+      await go('newcomers.html', '.stairs');
+      await page.click('a[href="help.html#contact"]');
+      await page.waitForSelector('#contact .phones');
+      ok(await settled(page, '#contact', 60, 500), '오시는 순서에서 문의 전화로 갑니다');
+      const list = await text('.phones');
+      ok(named.every(n => list.includes(n)), '문의 전화 목록에 한글 이름도 보입니다');
       await context.close();
     },
     async 주소초점() {
