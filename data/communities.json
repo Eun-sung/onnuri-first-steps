@@ -423,7 +423,7 @@
     ],
     "status": "confirmed",
     "statusNote": "",
-    "checkedAt": "2026-12-28"
+    "checkedAt": "2026-12-30"
   },
   {
     "id": "his",
@@ -451,7 +451,7 @@
     ],
     "status": "confirmed",
     "statusNote": "",
-    "checkedAt": "2026-12-28"
+    "checkedAt": "2026-12-30"
   },
   {
     "id": "belief",
@@ -479,7 +479,7 @@
     ],
     "status": "confirmed",
     "statusNote": "",
-    "checkedAt": "2026-12-28"
+    "checkedAt": "2026-12-30"
   },
   {
     "id": "dreamers",
@@ -505,10 +505,9 @@
         "url": "https://dj.onnuri.or.kr/pages/worship"
       }
     ],
-    "status": "conflict",
-    "statusFlag": "이름 확인",
-    "statusNote": "홈페이지에는 공동체 이름 없이 젊은이예배로만 나옵니다. Belief가 대학부여서 남은 예배를 Dreamers로 보았습니다.",
-    "checkedAt": "2026-12-28"
+    "status": "confirmed",
+    "statusNote": "",
+    "checkedAt": "2026-12-30"
   },
   {
     "id": "david",
@@ -536,7 +535,7 @@
     ],
     "status": "confirmed",
     "statusNote": "",
-    "checkedAt": "2026-12-28"
+    "checkedAt": "2026-12-30"
   },
   {
     "id": "follow",
@@ -564,7 +563,7 @@
     ],
     "status": "confirmed",
     "statusNote": "",
-    "checkedAt": "2026-12-28"
+    "checkedAt": "2026-12-30"
   },
   {
     "id": "makers",
@@ -596,7 +595,7 @@
     ],
     "status": "confirmed",
     "statusNote": "",
-    "checkedAt": "2026-12-28"
+    "checkedAt": "2026-12-30"
   },
   {
     "id": "web",
@@ -628,7 +627,7 @@
     ],
     "status": "confirmed",
     "statusNote": "",
-    "checkedAt": "2026-12-28"
+    "checkedAt": "2026-12-30"
   },
   {
     "id": "onu",
@@ -660,7 +659,7 @@
     ],
     "status": "confirmed",
     "statusNote": "",
-    "checkedAt": "2026-12-28"
+    "checkedAt": "2026-12-30"
   },
   {
     "id": "promise",
@@ -688,7 +687,7 @@
     ],
     "status": "confirmed",
     "statusNote": "",
-    "checkedAt": "2026-12-28"
+    "checkedAt": "2026-12-30"
   },
   {
     "id": "way",
@@ -720,8 +719,8 @@
     ],
     "status": "conflict",
     "statusFlag": "장소 확인",
-    "statusNote": "유튜브에는 2층 언더우드홀로 나옵니다. 여기서는 홈페이지의 3층 백향목홀을 적었습니다.",
-    "checkedAt": "2026-12-28"
+    "statusNote": "유튜브 채널 소개에는 2층 언더우드홀(202호)로 나옵니다. 여기서는 홈페이지와 2026년 12월 26~27일 주보의 3층 백향목홀을 적었습니다.",
+    "checkedAt": "2026-12-30"
   },
   {
     "id": "dream",
@@ -753,6 +752,6 @@
     ],
     "status": "confirmed",
     "statusNote": "",
-    "checkedAt": "2026-12-28"
+    "checkedAt": "2026-12-30"
   }
 ]
