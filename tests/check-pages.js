@@ -1,8 +1,9 @@
 // 실제 브라우저로 동작과 화면 크기를 점검합니다. 다른 주소를 보려면: node check-pages.js https://.../
 // --shots를 붙이면 tests/shots/에 화면을 저장합니다.
+// --webkit을 붙이면 사파리 계열 엔진으로 봅니다. 먼저 npx playwright install webkit이 필요합니다.
 const fs = require('node:fs');
 const path = require('node:path');
-const { chromium } = require('playwright');
+const playwright = require('playwright');
 const { serve } = require('./serve.js');
 
 const load = name => JSON.parse(fs.readFileSync(path.join(__dirname, '../data', `${name}.json`), 'utf8'));
@@ -13,6 +14,7 @@ const PAGES = ['', 'communities.html', 'newcomers.html', 'leaders.html', 'church
 const args = process.argv.slice(2);
 const shots = args.includes('--shots');
 const remote = args.find(a => a.startsWith('http'));
+const webkit = args.includes('--webkit');
 const SHOTS = path.join(__dirname, 'shots');
 
 let failed = 0;
@@ -22,7 +24,7 @@ const ok = (pass, name) => { if (!pass) failed++; console.log(pass ? 'ok  ' : 'F
 async function main() {
   const local = remote ? null : await serve();
   const U = remote || local.url;
-  const browser = await chromium.launch();
+  const browser = await playwright[webkit ? 'webkit' : 'chromium'].launch();
   if (shots) fs.mkdirSync(SHOTS, { recursive: true });
 
   async function open(options = {}) {
@@ -39,7 +41,75 @@ async function main() {
     return top > a && top < b;
   }, [selector, low, high], { timeout: 4000 }).then(() => true, () => false);
 
+  // 글자 대비(WCAG AA). 접힌 줄은 펼쳐서 봅니다.
+  const lowContrast = page => page.evaluate(() => {
+    document.querySelectorAll('details').forEach(d => d.open = true);
+    const rgba = s => { const n = s.match(/[\d.]+/g).map(Number); return s.startsWith('color(') ? [n[0] * 255, n[1] * 255, n[2] * 255, n[3] ?? 1] : [n[0], n[1], n[2], n[3] ?? 1]; };
+    const light = c => [.2126, .7152, .0722].reduce((sum, k, i) => { const v = c[i] / 255; return sum + k * (v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); }, 0);
+    const behind = e => {
+      const layers = [];
+      for (; e; e = e.parentElement) { const c = rgba(getComputedStyle(e).backgroundColor); if (c[3]) layers.unshift(c); if (c[3] === 1) break; }
+      return layers.reduce((under, c) => under.map((v, i) => c[i] * c[3] + v * (1 - c[3])), [255, 255, 255]);
+    };
+    return [...document.querySelectorAll('body *')].flatMap(e => {
+      if (![...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) return [];
+      if (!e.getBoundingClientRect().width || e.closest('noscript, .skip, :disabled')) return [];
+      const s = getComputedStyle(e);
+      const [a, b] = [light(rgba(s.color)), light(behind(e))].sort((x, y) => y - x);
+      const ratio = (a + .05) / (b + .05);
+      const size = parseFloat(s.fontSize);
+      const need = size >= 24 || (size >= 18.66 && Number(s.fontWeight) >= 700) ? 3 : 4.5;
+      return ratio < need ? [`"${e.textContent.trim().slice(0, 12)}" 대비 ${ratio.toFixed(2)}`] : [];
+    });
+  });
+
   const tests = {
+    async 초점표시() {
+      const { context, page, go } = await open();
+      const found = [];
+      for (const to of PAGES) {
+        await go(to);
+        await page.keyboard.press('Tab'); // 이 뒤의 focus()는 키보드 초점처럼 테두리가 보입니다
+        found.push(...await page.evaluate(() => [...document.querySelectorAll('a[href], button:not(:disabled), summary, input')].flatMap(e => {
+          e.focus();
+          if (document.activeElement !== e || e.matches('.skip')) return [];
+          let back = e.parentElement;
+          while (back.parentElement && getComputedStyle(back).backgroundColor === 'rgba(0, 0, 0, 0)') back = back.parentElement;
+          const s = getComputedStyle(e);
+          return s.outlineStyle === 'none' || s.outlineColor === getComputedStyle(back).backgroundColor ? [e.textContent.trim().slice(0, 12)] : [];
+        })));
+      }
+      ok(!found.length, `초점 테두리가 바탕과 구분됩니다${found.length ? ` ${found.slice(0, 5).join(' / ')}` : ''}`);
+      await context.close();
+    },
+    async 화면읽기() {
+      const { context, page, go } = await open();
+      await go('communities.html', '#list details');
+      const list = await page.locator('#list').ariaSnapshot();
+      ok(list.includes('Joseph 요셉 서빙고 온누리') && /토요일 17:00 1곳/.test(list), '이름과 장소를 띄어 읽습니다');
+      if (!webkit) ok(!/상세|닫기/.test(list), '"상세", "닫기" 장식 글자는 읽지 않습니다');
+      ok(!(await page.locator('#scope').ariaSnapshot()).includes('전체 보기'), '"전체 보기" 버튼은 제목에 섞이지 않습니다');
+      const unnamed = await page.$$eval('#rail button', all => all.filter(b => {
+        const seen = (b.querySelector('b') ?? b.querySelector('.logo:not(.two)'))?.textContent;
+        return b.matches('.time') && !b.getAttribute('aria-label').startsWith(seen);
+      }).length);
+      ok(!unnamed, '시간 버튼 이름이 보이는 글자로 시작합니다');
+
+      await go('newcomers.html', '.weeks');
+      await page.$eval('.now', e => e.dataset.same = '1');
+      await page.click('#week-1');
+      ok(await page.$eval('.now', e => e.dataset.same === '1' && e.textContent.includes('2주차')), '바뀐 주차를 알리는 영역이 유지됩니다');
+      ok(await page.getAttribute('#week-2', 'aria-current') === 'step', '지금 주차 버튼을 알려 줍니다');
+      await context.close();
+    },
+    async 주소초점() {
+      const { context, page, go } = await open();
+      await go('church.html#순장', '.words');
+      ok(await page.evaluate(() => document.activeElement.id) === '순장', '용어 주소로 들어오면 그 용어에 초점이 갑니다');
+      await go('newcomers.html#yangjae', '.stairs');
+      ok(await page.evaluate(() => document.activeElement.matches('#yangjae > summary')), '오시는 길 주소로 들어오면 그 줄에 초점이 갑니다');
+      await context.close();
+    },
     async 공동체() {
       const { context, page, text, go } = await open();
       const inYangjae = communities.filter(c => c.area === '양재').length;
@@ -138,7 +208,31 @@ async function main() {
     },
   };
 
-  // 가로 넘침과 44px보다 작은 누르는 영역
+  // 휴대폰이나 컴퓨터에서 기본 글자를 두 배(32px)로 골랐을 때. 크기를 바꾸는 방법이 Chromium에만 있습니다.
+  async function bigText(width, height) {
+    const { context, page, go } = await open({ viewport: { width, height } });
+    const session = await context.newCDPSession(page);
+    await session.send('Page.enable');
+    await session.send('Page.setFontSizes', { fontSizes: { standard: 32 } });
+    const found = [];
+    for (const to of PAGES) {
+      await go(to);
+      await page.evaluate(() => document.fonts.ready);
+      found.push(...await page.evaluate(name => {
+        const size = parseFloat(getComputedStyle(document.body).fontSize);
+        const head = document.querySelector('.site');
+        const covers = getComputedStyle(head).position === 'sticky' ? head.offsetHeight / innerHeight : 0;
+        const cut = [...document.querySelectorAll('h1, h2, h3, p, a, button, summary, dt, dd, b, span, small')]
+          .filter(e => !e.closest('.skip') && e.getBoundingClientRect().right > document.documentElement.clientWidth + 1)
+          .map(e => `${name}: "${e.textContent.trim().slice(0, 12)}" 잘림`);
+        return [...(size < 34 ? [`${name}: 본문 ${size}px`] : []), ...(covers > .3 ? [`${name}: 머리말이 화면의 ${Math.round(covers * 100)}%`] : []), ...cut];
+      }, to || '홈'));
+    }
+    ok(!found.length, `글자 200% ${width}px${found.length ? ` ${found.slice(0, 5).join(' / ')}` : ''}`);
+    await context.close();
+  }
+
+  // 가로 넘침, 44px보다 작은 누르는 영역, 글자 대비
   async function size(width, height, colorScheme) {
     const { context, page, go } = await open({ viewport: { width, height }, colorScheme });
     const found = [];
@@ -155,13 +249,16 @@ async function main() {
         return [...(over > 0 ? [`${name}: 가로로 ${over}px 넘침`] : []), ...small];
       }, to || '홈'));
       if (shots) await page.screenshot({ path: path.join(SHOTS, `${width}-${colorScheme}-${to.replace('.html', '') || 'home'}.png`), fullPage: true });
+      found.push(...(await lowContrast(page)).map(x => `${to || '홈'}: ${x}`));
     }
     ok(!found.length, `크기 ${width}px ${colorScheme}${found.length ? ` ${found.slice(0, 5).join(' / ')}` : ''}`);
     await context.close();
   }
 
   const jobs = [
-    ...Object.entries(tests).map(([name, run]) => [name, run()]),
+    // Windows의 Playwright WebKit은 오프라인 흉내와 글자 크기 설정을 그대로 따르지 않아 뺍니다
+    ...Object.entries(tests).filter(([name]) => !(webkit && name === '오프라인')).map(([name, run]) => [name, run()]),
+    ...(webkit ? [] : [[320, 640], [390, 844], [1200, 800]].map(([w, h]) => [`글자 200% ${w}`, bigText(w, h)])),
     ...[[320, 640, 'light'], [390, 844, 'light'], [390, 844, 'dark'], [820, 1180, 'light'], [1200, 800, 'light'], [1200, 800, 'dark']]
       .map(([w, h, scheme]) => [`크기 ${w}`, size(w, h, scheme)]),
   ];
@@ -170,7 +267,8 @@ async function main() {
   await Promise.all(jobs.map(([name, job]) => limit(job).catch(e => ok(false, `${name}: ${e.message.split('\n')[0]}`))));
 
   // 오프라인과 다시 열기 점검에서 일부러 끊은 요청은 뺍니다
-  const real = errors.filter(e => !/ERR_FAILED|ERR_INTERNET|Failed to fetch/.test(e));
+  const cut = webkit ? /ERR_FAILED|ERR_INTERNET|Failed to fetch|Load failed/ : /ERR_FAILED|ERR_INTERNET|Failed to fetch/; // WebKit은 끊긴 요청을 Load failed라고 적습니다
+  const real = errors.filter(e => !cut.test(e));
   ok(!real.length, `콘솔 오류 없음${real.length ? ` ${JSON.stringify(real.slice(0, 4))}` : ''}`);
   await browser.close();
   local?.server.close();

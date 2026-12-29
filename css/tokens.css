@@ -18,10 +18,11 @@
   --radius-s: 12px;
   --gutter: max(5vw, 16px);
 
-  /* 본문 글자는 세 단계만 씁니다. 페이지 제목(h1)만 예외입니다. */
-  --t-heading: clamp(25px, 2.8vw, 36px);
-  --t-body: 17px;
-  --t-sm: 15px;
+  /* 본문 글자는 세 단계만 씁니다. 페이지 제목(h1)만 예외입니다.
+     브라우저에서 고른 글자 크기를 따르도록 rem으로 적습니다. 1rem은 기본 16px입니다. */
+  --t-heading: clamp(1.5625rem, 2.8vw, 2.25rem);
+  --t-body: 1.0625rem;
+  --t-sm: .9375rem;
 
   /* 그림 */
   --c1: #d3b6e8; --c2: #c19fdc; --c3: #8a55b8; --c4: #6b3799; --c5: #f0e2f9; --c6: #cdaee4;

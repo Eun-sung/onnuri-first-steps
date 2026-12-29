@@ -36,7 +36,7 @@ mount(async el => {
     </div></header>
     <div class="band"><div class="in">
       <div class="bar">
-        <h2 id="scope" tabindex="-1"><span id="count" aria-live="polite"></span><button class="reset" id="reset" hidden>전체 보기</button></h2>
+        <div class="scope"><h2 id="scope" tabindex="-1"><span id="count" aria-live="polite"></span></h2><button class="reset" id="reset" hidden>전체 보기</button></div>
         <div class="seg" id="sorts" role="group" aria-label="목록 순서"></div>
       </div>
       <div id="list" style="padding-top:8px"></div>
@@ -62,23 +62,23 @@ mount(async el => {
     const [day, time] = slot.split(' ');
     const here = at(slot);
     return `<div class="col"><div class="stack">${here.map(c =>
-      `<button data-c="${esc(c.id)}" data-s="${slot}" id="g-${idOf(c, slot)}" title="${esc(c.name)}" aria-label="${esc(c.name)}, ${slot}, 상세 열기" aria-expanded="${st.open === idOf(c, slot)}"${inKind(c) ? '' : ' disabled'}>${logo(c)}</button>`).join('')}</div>
-      <button class="time" data-slot="${slot}" id="t-${slots.indexOf(slot)}" aria-pressed="${st.slot === slot}" aria-label="${slot} 예배 ${here.filter(inKind).length}곳만 보기"><b>${day[0]} ${time}</b><span>${here.filter(inKind).length}곳</span></button></div>`;
+      `<button data-c="${esc(c.id)}" data-s="${slot}" id="g-${idOf(c, slot)}" title="${esc(c.name)}" aria-label="${esc([c.name, c.nameKo].filter(Boolean).join(' '))}, ${slot}, 상세" aria-expanded="${st.open === idOf(c, slot)}"${inKind(c) ? '' : ' disabled'}>${logo(c)}</button>`).join('')}</div>
+      <button class="time" data-slot="${slot}" id="t-${slots.indexOf(slot)}" aria-pressed="${st.slot === slot}" aria-label="${day[0]} ${time} ${here.filter(inKind).length}곳, ${day} 이 시간 예배만 보기"><b>${day[0]} ${time}</b><span>${here.filter(inKind).length}곳</span></button></div>`;
   }).join('');
 
   function row(c, slot) {
     const timed = st.sort === '시간순';
     const id = idOf(c, slot);
     const mine = store.get('communityId') === c.id;
-    const nth = c.services.length > 1 && timed ? `<span class="part">${c.services.findIndex(s => keyOf(s) === slot) + 1}부</span>` : '';
+    const nth = c.services.length > 1 && timed ? ` <span class="part">${c.services.findIndex(s => keyOf(s) === slot) + 1}부</span>` : '';
     const when = c.services.map((s, i, a) => i && a[i - 1].day === s.day ? s.time : `${s.day[0]} ${s.time}`).join(', ');
     const lead = timed ? c.area : st.slot ? `${st.slot[0]} ${st.slot.split(' ')[1]}` : when;
     const phone = visible(contacts) && contactOf(contacts, c)?.phone;
     const way = directions.items.find(d => visible(d) && d.communities.includes(c.id));
     const about = esc(c.about).replace('순모임', termLink('순', '순모임'));
     return `<details class="fold place" data-id="${id}" id="r-${id}"${st.open === id ? ' open' : ''}>
-      <summary>${logo(c)}<span class="name"><b>${esc(c.name)}</b>${c.nameKo ? `<span class="ko">${esc(c.nameKo)}</span>` : ''}${nth}${mine ? '<span class="mine">내 공동체</span>' : ''}</span>
-        <span class="val"><b>${esc(lead)}</b>${esc(c.place)}</span><span class="act">${flag(c)}<span class="more"></span></span></summary>
+      <summary>${logo(c)}<span class="name"><b>${esc(c.name)}</b>${c.nameKo ? ` <span class="ko">${esc(c.nameKo)}</span>` : ''}${nth}${mine ? ' <span class="mine">내 공동체</span>' : ''}</span>
+        <span class="val"><b>${esc(lead)}</b> ${esc(c.place)}</span><span class="act">${flag(c)}<span class="more"></span></span></summary>
       <div class="body"><p>${about}</p>
         <dl class="facts"><dt>시간</dt><dd>${c.services.map(keyOf).map(esc).join(', ')}</dd>
           <dt>장소</dt><dd>${esc(c.area)} ${esc(c.place)}${c.address ? `<br>${esc(c.address)}` : ''}</dd>
@@ -97,7 +97,7 @@ mount(async el => {
       : areas.map(a => [a, shown.filter(c => c.area === a).sort((x, y) => byTime(x.services[0], y.services[0]))
         .map(c => row(c, st.slot || keyOf(c.services[0])))]);
     $('list').innerHTML = groups.filter(([, x]) => x.length).map(([name, x]) =>
-      `<section class="group"><h3>${esc(name)}<small>${x.length}곳</small></h3><div>${x.join('')}</div></section>`).join('')
+      `<section class="group"><h3>${esc(name)} <small>${x.length}곳</small></h3><div>${x.join('')}</div></section>`).join('')
       || '<p style="margin-top:28px">이 시간에는 해당 구분의 예배가 없습니다. 전체 보기를 눌러 다시 고르세요.</p>';
     const scope = [st.area, st.slot, st.kind !== '전체' && st.kind].filter(Boolean).join(', ') || '전체';
     $('count').textContent = `${scope} ${shown.length}곳`;
