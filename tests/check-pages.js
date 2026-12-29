@@ -88,12 +88,14 @@ async function main() {
       const list = await page.locator('#list').ariaSnapshot();
       ok(list.includes('Joseph 요셉 서빙고 온누리') && /토요일 17:00 1곳/.test(list), '이름과 장소를 띄어 읽습니다');
       if (!webkit) ok(!/상세|닫기/.test(list), '"상세", "닫기" 장식 글자는 읽지 않습니다');
-      ok(!(await page.locator('#scope').ariaSnapshot()).includes('전체 보기'), '"전체 보기" 버튼은 제목에 섞이지 않습니다');
       const unnamed = await page.$$eval('#rail button', all => all.filter(b => {
         const seen = (b.querySelector('b') ?? b.querySelector('.logo:not(.two)'))?.textContent;
         return b.matches('.time') && !b.getAttribute('aria-label').startsWith(seen);
       }).length);
       ok(!unnamed, '시간 버튼 이름이 보이는 글자로 시작합니다');
+
+      await go('communities.html#양재', '#reset:not([hidden])');
+      ok(!(await page.locator('#scope').ariaSnapshot()).includes('전체 보기'), '"전체 보기" 버튼은 제목에 섞이지 않습니다');
 
       await go('newcomers.html', '.weeks');
       await page.$eval('.now', e => e.dataset.same = '1');
