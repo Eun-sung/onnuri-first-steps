@@ -27,12 +27,15 @@ export const topic = text => esc(text).replace('큐티', () => termLink('큐티(
   .replace('일대일', () => termLink('일대일')).replace('Acts29', () => termLink('Acts29'));
 
 // 마친 주차를 누르며 표시하는 7주 과정. 그린 뒤 watch()를 불러야 눌립니다.
+const current = (course, done) => course.weeks.find(w => !done.includes(w.week));
+const nowText = now => now ? `<b>${now.week}주차</b> ${topic(now.topic)}` : '<b>7주를 모두 마치셨습니다.</b> 등록을 마치면 만남의 잔치에 초대됩니다.';
+
 export function weeks(course) {
   const done = store.get('weeksDone');
-  const now = course.weeks.find(w => !done.includes(w.week));
+  const now = current(course, done);
   return `<div class="tracker">
-    <p class="now" aria-live="polite">${now ? `<b>${now.week}주차</b> ${topic(now.topic)}` : '<b>7주를 모두 마치셨습니다.</b> 등록을 마치면 만남의 잔치에 초대됩니다.'}</p>
-    <ol class="weeks">${course.weeks.map(w => `<li${w === now ? ' aria-current="step"' : ''}><button id="week-${w.week}" data-week="${w.week}" aria-pressed="${done.includes(w.week)}" aria-label="${w.week}주차 마침">${w.week}</button></li>`).join('')}</ol>
+    <p class="now" aria-live="polite">${nowText(now)}</p>
+    <ol class="weeks">${course.weeks.map(w => `<li><button${w === now ? ' aria-current="step"' : ''} id="week-${w.week}" data-week="${w.week}" aria-pressed="${done.includes(w.week)}" aria-label="${w.week}주차 마침">${w.week}</button></li>`).join('')}</ol>
     <p class="src">마친 주차를 누르면 표시됩니다. 이 기기에만 저장합니다.</p></div>`;
 }
 export function watch(el, course) {
@@ -42,8 +45,17 @@ export function watch(el, course) {
     const n = Number(button.dataset.week);
     const done = store.get('weeksDone');
     store.set('weeksDone', done.includes(n) ? done.filter(x => x !== n) : [...done, n].sort((a, b) => a - b));
-    button.closest('.tracker').outerHTML = weeks(course);
-    el.querySelector(`#week-${n}`).focus({ preventScroll: true });
+    // 통째로 다시 그리면 화면 읽기 프로그램이 바뀐 주차를 읽지 못해서 바뀐 곳만 고칩니다
+    const tracker = button.closest('.tracker');
+    const after = store.get('weeksDone');
+    const now = current(course, after);
+    tracker.querySelector('.now').innerHTML = nowText(now);
+    for (const b of tracker.querySelectorAll('[data-week]')) {
+      const week = Number(b.dataset.week);
+      b.setAttribute('aria-pressed', after.includes(week));
+      if (week === now?.week) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+    }
+    button.focus({ preventScroll: true }); // 사파리는 눌러도 초점을 주지 않습니다
   });
 }
 
@@ -53,9 +65,13 @@ export const courseList = course => `<ol class="course">${course.weeks.map(w =>
 export async function contactList() {
   const [contacts, communities] = await Promise.all([load('contacts'), load('communities')]);
   if (!visible(contacts)) return '<p>확인된 번호가 아직 없습니다.</p>';
-  const name = id => communities.find(c => c.id === id)?.name ?? id;
+  // 공동체 페이지처럼 영어 이름 뒤에 한글 이름을 붙입니다
+  const name = id => {
+    const c = communities.find(x => x.id === id);
+    return c?.nameKo ? `${esc(c.name)} <span class="ko">${esc(c.nameKo)}</span>` : esc(c?.name ?? id);
+  };
   return `<ul class="phones">${contacts.items.map(x =>
-    `<li>${tel(x.phone)}<span>${x.communities.map(name).map(esc).join(', ')}</span></li>`).join('')}</ul>
+    `<li>${tel(x.phone)}<span>${x.communities.map(name).join(', ')}</span></li>`).join('')}</ul>
     <p>${esc(contacts.campusNote)}</p><p class="links">${contacts.campuses.map(c => out(c.url, c.label)).join('')}</p>${warn(contacts)}`;
 }
 

@@ -38,13 +38,25 @@ export const source = item => `<p class="src">${out(item.source, '출처')} ${es
 
 export const smooth = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 
+// 주소의 # 위치에 초점도 옮깁니다. 그래야 키보드와 화면 읽기 프로그램이 그 자리부터 이어 갑니다.
+let landed = false;
+function land(target) {
+  target.scrollIntoView();
+  if (landed || target.id === 'main') return;
+  landed = true; // 홈에서 사용자 구분을 바꿔 다시 그릴 때는 초점을 뺏지 않습니다
+  const stop = target.matches('details') ? target.querySelector('summary') : target;
+  if (!stop.matches('summary')) stop.tabIndex = -1;
+  stop.focus({ preventScroll: true });
+}
+
 // 내용을 그린 뒤, 주소의 # 위치로 옮깁니다.
 export async function mount(render) {
   const el = document.getElementById('content');
   try {
     await render(el);
     const id = decodeURIComponent(location.hash.slice(1));
-    if (id) document.getElementById(id)?.scrollIntoView();
+    const target = id && document.getElementById(id);
+    if (target) land(target);
   } catch (error) {
     console.error(error);
     el.innerHTML = `<div class="fail"><h2>내용을 불러오지 못했습니다</h2>

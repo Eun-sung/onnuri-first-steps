@@ -7,7 +7,7 @@ mount(async el => {
   const places = directions.items.filter(visible);
   el.innerHTML = guide([
     ['steps', '오시는 순서', `<ol class="stairs">${course.steps.map(s => `<li><h3>${esc(s.title)}</h3><p>${linked(s.text)}</p></li>`).join('')}</ol>
-      <p class="links"><a href="communities.html">예배 시간과 장소 찾기</a></p>`],
+      <p class="links"><a href="communities.html">예배 시간과 장소 찾기</a><a href="help.html#contact">공동체별 문의 전화</a></p>`],
     ['course', '7주 동안 배우는 것', courseList(course) + source(course)],
     ['progress', '지금 몇 주차인가요?', weeks(course)],
     ['bring', '준비물', `<p>${esc(course.bring)}</p>`],
