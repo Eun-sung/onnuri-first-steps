@@ -86,7 +86,13 @@ async function main() {
       const { context, page, go } = await open();
       await go('communities.html', '#list details');
       const list = await page.locator('#list').ariaSnapshot();
-      ok(list.includes('Joseph 요셉 서빙고 온누리') && /토요일 17:00 1곳/.test(list), '이름과 장소를 띄어 읽습니다');
+      // 예배 시간과 장소는 바뀔 수 있어 데이터에서 읽어 기대하는 문장을 만듭니다
+      const sample = communities.find(c => c.id === 'joseph') ?? communities[0];
+      const [first] = sample.services;
+      const there = communities.filter(c => ['confirmed', 'conflict'].includes(c.status)
+        && c.services.some(s => s.day === first.day && s.time === first.time)).length;
+      const row = [sample.name, sample.nameKo, sample.services.length > 1 && '1부', sample.area, sample.place].filter(Boolean).join(' ');
+      ok(list.includes(row) && list.includes(`${first.day} ${first.time} ${there}곳`), '이름과 장소를 띄어 읽습니다');
       if (!webkit) ok(!/상세|닫기/.test(list), '"상세", "닫기" 장식 글자는 읽지 않습니다');
       const unnamed = await page.$$eval('#rail button', all => all.filter(b => {
         const seen = (b.querySelector('b') ?? b.querySelector('.logo:not(.two)'))?.textContent;
@@ -100,7 +106,7 @@ async function main() {
       ok(await page.$eval('.now', e => e.dataset.same === '1' && e.textContent.includes('2주차')), '바뀐 주차를 알리는 영역이 유지됩니다');
       ok(await page.getAttribute('#week-2', 'aria-current') === 'step', '지금 주차 버튼을 알려 줍니다');
 
-      await go('communities.html#양재', '#reset:not([hidden])');
+      await go(`communities.html#${sample.area}`, '#reset:not([hidden])');
       ok(!(await page.locator('#scope').ariaSnapshot()).includes('전체 보기'), '"전체 보기" 버튼은 제목에 섞이지 않습니다');
       await context.close();
     },
@@ -118,10 +124,12 @@ async function main() {
     },
     async 주소초점() {
       const { context, page, go } = await open();
-      await go('church.html#순장', '.words');
-      ok(await page.evaluate(() => document.activeElement.id) === '순장', '용어 주소로 들어오면 그 용어에 초점이 갑니다');
-      await go('newcomers.html#yangjae', '.stairs');
-      ok(await page.evaluate(() => document.activeElement.matches('#yangjae > summary')), '오시는 길 주소로 들어오면 그 줄에 초점이 갑니다');
+      const { term } = load('glossary').terms[0];
+      await go(`church.html#${term}`, '.words');
+      ok(await page.evaluate(() => document.activeElement.id) === term, '용어 주소로 들어오면 그 용어에 초점이 갑니다');
+      const way = load('directions').items.find(d => ['confirmed', 'conflict'].includes(d.status));
+      await go(`newcomers.html#${way.id}`, '.stairs');
+      ok(await page.evaluate(id => document.activeElement.matches(`#${id} > summary`), way.id), '오시는 길 주소로 들어오면 그 줄에 초점이 갑니다');
       await context.close();
     },
     async 공동체() {
